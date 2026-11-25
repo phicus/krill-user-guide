@@ -25,6 +25,7 @@ tags:
 ### Krill
 
  * Fixed a bug in the search filters
+ * Support for Configuring Zyzel OLTs and Nucom EPON Devices
 
 ### Krill-UI
 
