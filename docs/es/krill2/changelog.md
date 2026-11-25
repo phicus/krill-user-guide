@@ -25,6 +25,7 @@ tags:
 ### Krill
 
  * Solventado bug en los filtros de busqueda
+ * Soporte para provision OLT Zyzel y Epon Nucom
 
 ### Krill-UI
 
