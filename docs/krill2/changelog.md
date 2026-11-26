@@ -31,6 +31,7 @@ tags:
 
  * The Vue 3 versions of the ISP and Schemas applications are now enabled.
  * Miscellaneous improvements across all Vue 3 applications to make their behavior more similar to that of the Vue 2 version.
+ * Fixed miscellaneous bugs in the ISP section (Vue 3).
 
 ## October 2026
 
