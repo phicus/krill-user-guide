@@ -31,6 +31,7 @@ tags:
 
  * Se activan las versiones de Vue 3 de las aplicaciones ISP y Schemas.
  * Mejoras misceláneas en todas las aplicaciones de Vue 3 para que su comportamiento sea mas parecido al de la versión de Vue 2.
+ * Arreglados errores misceláneos en la parte ISP de Vue 3.
 
 ## Octubre 2026
 
