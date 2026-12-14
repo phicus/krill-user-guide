@@ -1,9 +1,9 @@
 ---
-title: Monitoring | CPE
-description: CPE technical file.
+title: Monitoring | CPE page
+description: Technical page of the CPE
 lang: en-US
-prev: host
-next: null
+prev: /krill2/monitoring/host
+next: /krill2/monitoring/search
 tags:
 - krill2
 - module
@@ -11,130 +11,123 @@ tags:
 - cpe
 - services
 ---
-# Monitoring | CPE
+# Monitoring | CPE page
 
 [[toc]]
 
-The file is th main element in Krill about the host's monitoring. It is generated for each CPE and for each network device or server.
+**Support**-oriented view for a CPE managed by TR-069. It gathers the information from the Krill services, in real time and with history, and it is where the actions on the customer's device are launched.
 
-In the file appears all the information obtained through the different Krill services and it is shown in real time as well as the historical register of the services in the cases it is being saved.
+![MonitoringCPE](/img/krill2/monitoring/vue3/cpe-overview.png)
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0000.png" width=""></p>
+The page has **six tabs** in the left menu. The `?tab=` URL parameter allows linking directly to one of them.
 
-From the Actions menu we have all the actions available for the device. For the GPON CPEs we have the following actions:
+| Tab | Contents |
+|---|---|
+| Overview | Basic information, services and timeline |
+| Settings | Device settings, including WiFi radio settings |
+| Devices | Devices connected by LAN and WiFi |
+| Diagnostics | Ping, DNS, speed test, traceroute and WiFi site survey |
+| Graphs | CPE metrics, with real-time graphs |
+| Extra actions | Only appears if actions are configured |
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0001.png" width="252"></p>
+::: tip
+The Devices, Diagnostics and Graphs tabs are **disabled** if the CPE does not offer data for them. Diagnostics is also disabled if the ACS does not respond to ping.
+:::
 
-From the team's dropdown, we have available information about when the team was created and when it was last updated, and below it continues showing various information:
+## Header and actions
 
-- **Uptime**: Displays the time it has been operating without interruptions since its last restart or shutdown.
-- **View CPE check info**: Enables a dropdown on the right side, which shows information from the check.
-- **Copy CPE name**: Copies the team's name to the clipboard.
-- **Links**: Link to....
-- **Reboot**: Restarts the ONT.
-- **Unprovision**: Unprovisions the ONT. Removes its service ports from the OLT.
-- **Reprovision**: Reprovisions the ONT. Removes its service ports from the OLT and then inserts them back again.
-- **Factory**: Resets the ONT to factory settings.
-- **Reconfig**: Reconfigures the ONT with an ACS session.
-- **CPE Edition**: Opens in another tab the Customer part of that CPE from Krill.
-- **Show in worldmap**: Opens in another tab a search with that CPE in the Worldmap view of Krill.
-- **CDR Table**: Filters the calls from the phone associated with that CPE in the CDR view of Krill.
-- **CWMP Table**: Filters the tr069 sessions of that CPE in the cwmp view of Krill.
+The header shows the state of the CPE, the associated phone (POTS) and the links to *Tasks*, *History* and *Timeline*. The dropdown with the CPE name gives access to:
 
-The file has different parts or modules. Each file will show the information needed for each device. The information is associated to the different host's services.
+- **Uptime**: time it has been operating without interruption since its last reboot.
+- **View CPE check info**: shows the check information in a side panel.
+- **Copy CPE name**: copies the device name to the clipboard.
+- **Reboot**: reboots the ONT.
+- **Unprovision**: unprovisions the ONT; removes its service ports from the OLT.
+- **Reprovision**: reprovisions the ONT; removes its service ports and inserts them again.
+- **Factory**: resets the ONT to factory settings.
+- **Reconfig**: reconfigures the ONT with an ACS session.
+- **CPE Edition**: opens the Customer part of the CPE in another tab.
+- **Show in worldmap**: opens in another tab a search with that CPE in the [WorldMap](/krill2/monitoring/worldmap).
+- **CDR Table**: filters the calls of the phone associated with the CPE.
+- **CWMP Table**: filters the [TR-069 sessions](/krill2/monitoring/cwmp-table) of the CPE.
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0002.png" width=""></p>
+## Overview
 
-## CPE Overview
+The overview groups on a single screen:
 
-It is the main and initial section of the card for CPEs, in it we have the history, tasks, connected devices, and the service timeline of the host. Also, the technical data, registration, DHCP, and telephony information summarized.
+- The registration **state** and the CPE's **services** as colored chips.
+- The **customer** data (name, address and notes), when the CPE is associated with one.
+- A diagram of the **device** with its ports, the 2.4 and 5 GHz WiFi networks (SSID) and the Internet/CPE switch.
+- The **OLT and port** it is registered to, the speed profile and the registration tags.
+- The technical data (model, serial number, distance to the OLT), the IPs and the real-time **bandwidth** and **Tx/Rx** graphs.
 
-### Main Information
+### Service timeline
 
-Hosts can contain technical and registration data, as well as IP and telephony information. All of this is grouped in various boxes organizing all this information.
+Each CPE can have several services, which include the latest output messages and their metrics (when available). They are drawn in a timeline with the history of each one, adding the important events (IP changes, provisioning events).
 
-### Services Timeline
-
-Each CPE type Host can contain different services that include the latest outgoing messages as well as their metrics (when available), all of which is rendered on a Timeline with the history of each one, adding the most important events (such as IPs or provisioning events).
-
-This is a list of the most used services grouped by technology:
+This is a list of the most commonly used services grouped by technology:
 
 **GPON**:
-* **dhcp**: Return IP info (only if IP is provided internally by Phicus DHCP Server)
-* **pppoe/ipoe**: Retrieve the Radius accounting session (only if IP session is provided internally by Phicus Radius Server)
-* **provision**: Return registration info (only if provision is realized by Krill)
-* **qos**: Obtain the Quality of service, snr (signal noise ratio) and another parameters (only if Krill monitorizes the CPE QoS)
-* **tr069**: Return ACS sessions info (only if CPE implements TR069 protocol)
-* **txrx**: Get the transmission and receive signal parameters 
-* **voice[X]**: Related to PBX registration (only if CPE has Voice support, and [X] is related to POTS port number)
+* **dhcp**: Returns the IP information (only if the IP has been managed internally by the Phicus DHCP server)
+* **pppoe/ipoe**: Gets the Radius accounting information (only if the session has been provided internally by the Phicus Radius server)
+* **provision**: Returns the registration information (only if provisioning is done by Krill)
+* **qos**: Gets the quality of service, SNR (signal-to-noise ratio) and other parameters (only if Krill monitors the QoS of the CPE)
+* **tr069**: Returns the ACS session information (only if the CPE implements the TR069 protocol)
+* **txrx**: Gets the signal transmission and reception parameters
+* **voice[X]**: Related to the PBX registration (only if the CPE has voice support; [X] is related to the POTS port number)
 
 **DOCSIS**:
-* **docsis**: Get downstream/upstream invalids channels.
-* **dhcp**: Return IP info (only if IP is provided internally by Phicus DHCP Server)
-* **downstream**: Get the down signal levels
-* **provision**: Return registration info (only if provision is realized by Krill)
-* **qos**: Obtain the Quality of service, noise, signal quality and another parameters (only if Krill monitorizes the CPE QoS)
-* **tr069**: Return ACS sessions info (only if CPE implements TR069 protocol)
-* **upstream**: Get the up signal levels
-* **voice[X]**: Related to PBX registration (only if CPE has Voice support, and [X] is related to POTS port number)
+* **docsis**: Gets the invalid channels for downstream/upstream.
+* **dhcp**: Returns the IP information (only if the IP has been managed internally by the Phicus DHCP server)
+* **downstream**: Returns the downstream signal levels
+* **provision**: Returns the registration information (only if provisioning is done by Krill)
+* **qos**: Gets the quality of service, SNR (signal-to-noise ratio) and other parameters (only if Krill monitors the QoS of the CPE)
+* **tr069**: Returns the ACS session information (only if the CPE implements the TR069 protocol)
+* **upstream**: Returns the upstream signal levels
+* **voice[X]**: Related to the PBX registration (only if the CPE has voice support; [X] is related to the POTS port number)
 
 **G.HN**:
-* **dhcp**: Return IP info (only if IP is provided internally by Phicus DHCP Server)
-* **pppoe**: Retrieve the Radius accounting session (only if IP session is provided internally by Phicus Radius Server)
-* **qos**: Obtain the Quality of service, noise, signal quality and another parameters (only if Krill monitorizes the CPE QoS)
-* **setup**: Retrieve the cable length and snr (signal noise ratio)
-* **tr069**: Return ACS sessions info (only if CPE implements TR069 protocol)
-* **voice[X]**: Related to PBX registration (only if CPE has Voice support, and [X] is related to POTS port number)
+* **dhcp**: Returns the IP information (only if the IP has been managed internally by the Phicus DHCP server)
+* **pppoe**: Gets the Radius accounting information (only if the session has been provided internally by the Phicus Radius server)
+* **qos**: Gets the quality of service, SNR (signal-to-noise ratio) and other parameters (only if Krill monitors the QoS of the CPE)
+* **setup**: Returns the cable length and the SNR (signal-to-noise ratio)
+* **tr069**: Returns the ACS session information (only if the CPE implements the TR069 protocol)
+* **voice[X]**: Related to the PBX registration (only if the CPE has voice support; [X] is related to the POTS port number)
 
 **WIMAX**:
-* **dhcp**: Return IP info (only if IP is provided internally by Phicus DHCP Server)
-* **info**: Get the CPE model and firmware version
-* **downstream**: Get the down signal levels
-* **pppoe**: Retrieve the Radius accounting session (only if IP session is provided internally by Phicus Radius Server)
-* **qos**: Obtain the Quality of service, noise, signal quality and another parameters (only if Krill monitorizes the CPE QoS)
-* **radio**: Get the air time in upload and download data
-* **setup**: Retrieve the distance to AP and uptime
-* **tr069**: Return ACS sessions info (only if CPE implements TR069 protocol)
-* **upstream**: Get the up signal levels
-* **voice[X]**: Related to PBX registration (only if CPE has Voice support, and [X] is related to POTS port number)
+* **dhcp**: Returns the IP information (only if the IP has been managed internally by the Phicus DHCP server)
+* **info**: Gets the CPE model and the firmware version
+* **downstream**: Returns the downstream signal levels
+* **pppoe**: Gets the Radius accounting information (only if the session has been provided internally by the Phicus Radius server)
+* **qos**: Gets the quality of service, SNR (signal-to-noise ratio) and other parameters (only if Krill monitors the QoS of the CPE)
+* **radio**: Gets the airtime of the signal and the upload and download data
+* **setup**: Returns the distance to the AP as well as the UP time
+* **tr069**: Returns the ACS session information (only if the CPE implements the TR069 protocol)
+* **upstream**: Returns the upstream signal levels
+* **voice[X]**: Related to the PBX registration (only if the CPE has voice support; [X] is related to the POTS port number)
 
 ## Settings
 
-It offers the possibility to configure the WIFI channels, change the transmission power, switch channels, and configure the SSID settings.
+Allows configuring the WiFi channels, the transmission power, the channel change and the settings of each SSID. The WANs obtained from provisioning and from the ACS service are also shown.
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0003.png" width=""></p>
+## Devices
 
-The WANs obtained from the provision and the ACS service are also shown.
-
-<p align="center"><img src="/img/krill2/monitoring/host/-0004.png" width=""></p>
-
-## Device 
-
-Displays information about devices connected to the equipment, such as the name, frequency band, SSID, IP, MAC, etc.
-
-<p align="center"><img src="/img/krill2/monitoring/host/-0005.png" width=""></p>
+Devices connected to the CPE by LAN and WiFi, with their name, frequency band, SSID, IP, MAC, etc. The *Refresh devices* button asks the device for an updated list; the date indicates when it was last requested.
 
 ## Diagnostics
 
-If the CPE allows it, various tests can be performed that enable a quick diagnosis of the state of the client's connection and the WiFi emitted by the equipment:
+If the CPE allows it, tests can be launched for a quick diagnosis of the customer's connection and WiFi:
 
-- Ping, we can choose the destination IP for the device's ping.
-- DNS, we can choose which destination we want the device try to get through DNS.
-- Site Survey to look how crowded the networks are and the noise in the antennas' channels of the device.
-- Speed test, where we can check the speed of the service.
-
-<p align="center"><img src="/img/krill2/monitoring/host/-0006.png" width=""></p>
-
+- **Ping**, choosing which IP to ping from the device.
+- **DNS**, choosing the target to resolve.
+- **Speed test**, to check the speed of the service.
+- **Traceroute**.
+- **WiFi site survey**, to see the occupancy of the networks and the noise on the antennas' channels.
 
 ## Graphs
 
-Access to the bandwidth usage chart, Tx/Rx, Attenuation, SNR by the CPE as well as any other metric related to the Host itself with time history and the option to choose the display dates.
+Bandwidth carried, Tx/Rx, attenuation, pondesv and any other metric of the CPE, with history and date selection. The graphs can be shown in real time.
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0007.png" width=""></p>
+## Extra actions
 
-
-
-
-
-
-
+Only appears if actions are configured for the CPE, for example choosing between two nearby Albentia base stations to distribute customers evenly, or selecting the firmware update file on Linksys CPEs.

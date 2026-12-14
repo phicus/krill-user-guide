@@ -9,24 +9,59 @@ tags:
 - módulo
 - monitoring
 - sonar
-- summary
-- locations
 ---
 # Monitoring | Sónar
 
-Vista que agrupa las diferentes localizaciones de la red, sumariza los equipos de cada zona y contabiliza sus hosts y servicios. Está pensada para usarla en un NOC como vista principal.
+Vista de operaciones que muestra de un vistazo **qué ubicaciones de la red tienen problemas**. Hay una tarjeta por cada ubicación, con el color de su peor estado, y al abrirla se ven sus problemas sin salir de la pantalla.
 
-![MonitoringSonar](/img/krill2/monitoring/0401.png)
+![MonitoringSonar](/img/krill2/monitoring/vue3/list-sonar.png)
 
-Muestra el número de clientes afectados en la localización en número.
+## Cómo leer una tarjeta
 
-De forma proactiva si dejamos la vista abierta en un navegador y una zona tiene problemas sonará una alarma y la caja de la localización cambiará de color a rojo. Nos ayuda a tener controlada la red por localizaciones/nodos.
+Cada tarjeta muestra el **nombre** de la ubicación, el **número de CPEs** que dependen de ella (aparece un indicador de carga hasta que se calcula) y una franja inferior con iconos que resumen sus problemas.
 
-En la parte superior se encuentra un filtro de localizaciones, y un selector que nos permite reordenar el listado por número de clientes afectados, por estado o por nombre de localización.
+El **color** de la tarjeta lo marca el peor estado de los equipos de la ubicación que aún no están gestionados:
 
-En el menú de los tres puntos, podemos encontrar diversas opciones de visualización:
+| Color | Significado |
+| --- | --- |
+| Verde | Todo funciona. |
+| Rojo | Hay hosts caídos (*Down*). |
+| Púrpura | Hay hosts inalcanzables (*Unreachable*). |
+| Naranja | Hay hosts en estado desconocido, o servicios críticos sin que el host falle. |
 
-- Mostrar las cajas de localización grandes o pequeñas
-- Mostrar / Ocultar el número de problemas
-- Sonar cuando se encuentre una localización con problemas.
-- Auto refresco
+La franja inferior indica además qué tipo de problema hay: un icono para los hosts, otro para los servicios y un icono de botiquín (🏥) para los **gestionados**, es decir, los que ya tienen un reconocimiento (ACK) o un tiempo de inactividad (*downtime*). Con la cuadrícula grande se muestra el número exacto de cada estado, y al pasar el ratón por encima aparece el desglose completo de hosts y servicios.
+
+::: tip
+Una ubicación puede seguir en verde y mostrar un icono de aviso: significa que tiene servicios en *Warning*, que no llegan a cambiar el color de la tarjeta pero conviene revisar.
+:::
+
+Otros detalles de la tarjeta:
+
+- Al pasar el ratón sobre el **nombre** se muestra el comentario de la ubicación.
+- El icono **ⓘ** indica que la ubicación tiene notas; se leen al pasar el ratón.
+
+## Detalle de una ubicación
+
+Al hacer clic en una tarjeta se abre un **panel lateral** (a pantalla completa en móvil) con:
+
+- **Mapa** de la ubicación con sus problemas pendientes. Cada marcador abre el host o servicio en una pestaña nueva.
+- **Comentarios** de la ubicación.
+- **Contadores de hosts y servicios** por estado. Al pulsar uno se abre el listado de *All* ya filtrado por esa ubicación y ese estado.
+- **Problemas**: hasta 20 problemas no gestionados de la ubicación (con impacto de negocio 2 o superior), con el texto de salida y el tiempo que llevan así. Desde el menú ⋮ de cada uno se puede **reconocer** o **programar un downtime**, o quitarlos si ya existen.
+- Botón **Ir a la localización**, que abre *All* filtrado por esa ubicación.
+
+## Barra superior
+
+- **Buscador**: filtra las tarjetas por nombre o comentario.
+- **Ordenar por**: número de CPEs (por defecto), nombre o problemas. Con *problemas* las ubicaciones peores aparecen primero: hosts caídos, inalcanzables, desconocidos y, después, servicios críticos, en aviso y desconocidos.
+- **Actualización automática**: los datos se refrescan solos, y se puede cambiar el intervalo o pausarlo. El número de CPEs se actualiza aparte, cada 5 minutos.
+- Menú **⋮ Opciones**:
+  - Cambiar el **tamaño de la cuadrícula** (más grande muestra los contadores por estado).
+  - **Mostrar u ocultar** el número de CPEs.
+  - Activar o silenciar el **sonido**.
+
+Estas preferencias (orden, tamaño, CPEs y sonido) se guardan en tu usuario.
+
+## Sonido de alerta
+
+Cuando una ubicación **empieza a tener problemas**, Sónar reproduce un sonido. Es útil en pantallas de operaciones que se miran de reojo. Se puede silenciar desde el menú ⋮ si se prefiere.

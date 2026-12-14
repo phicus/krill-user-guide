@@ -1,6 +1,6 @@
 ---
 title: Monitoring | History
-description: Condition changes' historical register and notifications.
+description: History of state changes and notifications sent.
 lang: en-US
 prev: /krill2/monitoring/host-events
 next: /krill2/monitoring/host
@@ -12,23 +12,30 @@ tags:
 ---
 # Monitoring | History
 
-List of the different condition changes the hosts and network's services have as well as the notifications that are send to the different chanels configured: Slack, email, mobile, etc.
+A record of what has happened on the network: the **state changes** of hosts and services, or the **notifications** Icinga has generated for them, within a date range.
 
-![MonitoringHostEvents](/img/krill2/monitoring/1001.png)
+![MonitoringHistory](/img/krill2/monitoring/vue3/list-history.png)
 
-At the top of the page we have a selector to show the condition changes' historical register or the notifications that have been sent.
+## States and notifications
 
-We can filter the results if we want to see hosts or services as well as by the name of them.
+The selector in the top bar switches between two lists:
 
-<p align="center"><img src="/img/krill2/monitoring/1002.png" width="500"></p>
+- **States**: each state change, with the host, the service, the current and previous state, the state type (*soft* or *hard*), the attempt and the check output.
+- **Notifications**: each notice generated, with its type, whether any contact was notified and the output.
 
-We can also filter using the right button on the tools bar by the following attributes:
+The notification types are: problem, acknowledgement, recovery, custom, flapping start and end, and downtime start, end and removal.
 
-- condition
-- Last condition HARD
-- Business Impact
-- Host Groups
+::: tip
+In *Notifications*, the checkbox in the contacts column tells you whether **any contact was notified**. The view does not show the channel the notice was sent through (email, Slack, mobile…).
+:::
 
-<p align="center"><img src="/img/krill2/monitoring/1003.png" width="500"></p>
+## Filters
 
+- **Result type**: all, hosts only or services only.
+- **Host and service name**: search boxes in the bar, disabled when the result type does not apply.
+- **Date range**: from the selector on the right. If there are no results, an option to extend to the last week is offered.
+- **Advanced filters**: state, last *hard* state, business impact and host groups.
 
+## Export
+
+The **Export to CSV** button downloads the list being viewed (states or notifications) with the same columns as the table.

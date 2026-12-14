@@ -2,7 +2,7 @@
 title: Monitoring | Worldmap
 description: Mapa mundial con posición de los diversos equipos de la red.
 lang: es-ES
-prev: unprovisioned-onus
+prev: pon-status
 next: smart-tree
 tags:
 - krill2
@@ -12,16 +12,20 @@ tags:
 ---
 # Monitoring | Worldmap
 
-Vista que posiciona en el mapa los equipos de la red y los pinta de color verde o rojo según su estado.
+Los hosts del filtro posicionados sobre un mapa. Dependiendo de su estado, se pintarán de un color u otro. 
 
-![MonitoringWorldmap](/img/krill2/monitoring/0601.png)
+![MonitoringWorldmap](/img/krill2/monitoring/vue3/list-worldmap.png)
 
-La búsqueda inicial incluye sólo los equipos con Bussiness Impact > 2, lo que nos da como resultado los equipos core de la red.
+Al abrirlo sin búsqueda, el mapa muestra solo los equipos del grupo core con business impact 2 o superior, dando como resultado los equipos principales de la red.
 
 ::: tip
-Podríamos buscar los equipos registrados en un PON de un OLT y ver su estado, por ejemplo, la siguiente búsqueda nos mostraría los hosts registrados en el Frame/Slot/Port **0/5/2** de la OLT **oltCEEIM**:
-
-```
-regtag:0/5/2 regtag:oltCEEIM type:host
-```
+Si la búsqueda devuelve más resultados que el límite, solo se dibujan los primeros y un aviso lo indica que hay que acotar el filtro. Los hosts sin coordenadas se cuentan aparte.
 :::
+
+Opciones del mapa:
+
+- Mostrar los datos del cliente.
+- Mostrar el nombre del host.
+- Ajustar el zoom a los marcadores / zoom automático.
+- Centrar en la posición del usuario.
+- Mostrar u ocultar las NAPs.

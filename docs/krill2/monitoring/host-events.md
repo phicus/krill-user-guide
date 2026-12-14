@@ -1,6 +1,6 @@
 ---
-title: Monitoring | Host Events
-description: Hosts'events list.
+title: Monitoring | Host Event
+description: List of host events.
 lang: en-US
 prev: /krill2/monitoring/cwmp-table
 next: /krill2/monitoring/history
@@ -8,17 +8,10 @@ tags:
 - krill2
 - module
 - monitoring
-- host
-- events
+- host-events
 ---
-# Monitoring | Host Events
+# Monitoring | Host Event
 
-List of the events of all the hosts that Krill monitors. It usually includes the devices' IP concessions or TR069 sessions, the changes made in Krill's files, etc.
+Host events in a date range, with filters by **source**, **type** and **start and end time**.
 
-![MonitoringHostEvents](/img/krill2/monitoring/0901.png)
-
-When the arrow icon at the left of each event is clicked, a complete report will be shown with all the information received.
-
-When the date menu is displayed the time frame in which we want to see the sessions can be selected.
-
-<p align="center"><img src="/img/krill2/monitoring/0902.png" width="500"></p>
+![MonitoringHostEvents](/img/krill2/monitoring/vue3/list-host-events.png)

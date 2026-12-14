@@ -12,35 +12,28 @@ tags:
 ---
 # Monitoring | Matrix
 
-Matrix es un listado de equipos o servicios que nos permite ver de una vez todas las métricas registradas en éstos, así como los datos de registro o administrativos en el caso de los hosts.
+Matrix es una tabla comparativa de los elementos encontrados, con **una columna por métrica**, que permite ver de una vez las métricas registradas y los datos de registro o administrativos de los hosts.
 
-Por defecto, si accedemos a Matrix sin ningún tipo de búsqueda veremos un listado con favoritos y las últimas búsquedas realizadas para poder acotar los posibles resutados.
+Sin ninguna búsqueda no muestra datos: hay que buscar algo en la barra superior o usar uno de los favoritos globales o las últimas búsquedas realizadas que se muestran.
 
-![MonitoringSmartTree](/img/krill2/monitoring/1101.png)
+![MonitoringMatrixEmpty](/img/krill2/monitoring/vue3/list-matrix.png)
 
-Una vez hayamos realizado cualquier búsqueda, podremos ver un listado similar al siguiente:
+Una vez hecha una búsqueda se muestra la tabla de resultados, junto con cuántos elementos se han encontrado.
 
-![MonitoringSmartTree](/img/krill2/monitoring/1102.png)
+Desde la cabecera se puede:
 
-Hay diversos grupos de columnas que se cargarán de forma automática en función de si la búsqueda hace referencia a un host o a un servicio, y otras que según los servicios y métricas que se tengan, se añadirán de forma automática.
+- Alternar entre Hosts y Servicios.
+- Elegir las columnas visibles. Algunos grupos se cargan solos según la búsqueda sea de hosts o de servicios, y otros se añaden según los servicios y métricas existentes.
+- Ordenar por una métrica.
+- Exportar el resultado a CSV.
+- Activar la actualización automática.
 
-Las columnas básicas son:
-
-- Host/Servicio
-- Fecha del último cambio
-- Down/Up bandwidth*
-- IP Address*
-
-Las columnas marcadas con un * hacen referencia exclusivamente a los resultados de tipo Host
+Las columnas básicas son Host/Servicio, fecha del último cambio y, solo para hosts, ancho de banda de bajada/subida y dirección IP.
 
 ::: tip
-Podemos filtrar rápidamente los resultados entre **Host** y **Servicios** pulsando sobre el selector que se encuentra en la parte superior.
+Los grupos de columnas de *Registro* y *Administrativos*, que solo se muestran para hosts, agrupan la OLT o CMTS donde está registrado el equipo, el número de serie, la MAC, los perfiles de subida/bajada, el modelo y los datos del cliente.
 :::
 
-Si queremos mostrar u ocultar los distintos grupos de columnas, podemos hacerlo a través del selector superior:
+## Favoritos
 
-![MonitoringSmartTree](/img/krill2/monitoring/1103.png)
-
-::: tip
-Los grupos de columnas de Registro y Administrativos, que sólo se muestran en el caso de los Hosts, agrupan información relacionada con la OLT o CMTS en la que se encuentran registrados los equipos, el Serial Number, MAC, perfiles de subida/bajada, modelos, así como la información del cliente, etc.
-:::
+Matrix trae seis favoritos predefinidos en el menú lateral; todos filtran por servicios y ordenan por impacto de negocio. 

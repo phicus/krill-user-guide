@@ -12,29 +12,11 @@ tags:
 ---
 # Monitoring | Smart Tree
 
-Vista que contiene un mapa topológico de la red.
+Los hosts del filtro como una **red unida a sus ubicaciones**, creando un mapa topológico de la red.
 
-![MonitoringSmartTree](/img/krill2/monitoring/0701.png)
+![MonitoringSmartTree](/img/krill2/monitoring/vue3/list-smart-tree.png)
 
-Gracias a haber configurado las dependencias en Krill podemos pintar cada equipo con su parentesco tanto ascendente como descendente.
+Esta vista nos permite pintar cada equipo con su parentesco tanto ascendente como descendente, uniéndose unos con otros y mostrando diferente información de su estado en directo.
 
-En la vista se unen unos con otros y se muestra diferente información de su estado en directo. 
+También permite pulsar sobre un equipo para visualizar su camino o salgo de red. Además, se muestra un resumen del estado tanto del equipo como de sus servicios en un panel lateral.
 
-También nos permite pulsar sobre un equipo para visualizar cuál es su camino o siguiente salto de red así como un resumen del mismo con el estado de sus servicios.
-
-![MonitoringSmartTree](/img/krill2/monitoring/0705.png)
-
-
-Tenemos dos formas de visualizar: Elementos de red y red topológica. Podemos cambiar entre ellas pulsando en los iconos de la parte superior izquierda.
-
-![MonitoringSmartTree](/img/krill2/monitoring/0704.png)
-
-::: tip
-Es posible filtrar el resultado por tipo de equipo, pudiendo elegir sólo visualizar los routers, por ejemplo, o las OLTs, entre otros.
-
-<p align="center"><img src="/img/krill2/monitoring/0702.png" width="300"></p>
-
-Otra opción es filtrar por localización de los equipos:
-
-<p align="center"><img src="/img/krill2/monitoring/0703.png" width="250"></p>
-:::

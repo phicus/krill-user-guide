@@ -1,18 +1,19 @@
 ---
-title: Monitoring | Unprovisioned Onus
-description: Listado de equipos pendientes de provisionar agrupados por OLT.
+title: Monitoring | Unprovisioned ONUs
+description: List of devices pending provisioning grouped by OLT.
 lang: en-US
 prev: /krill2/monitoring/sonar
-next: /krill2/monitoring/worldmap
+next: /krill2/monitoring/pon-status
 tags:
 - krill2
 - module
 - monitoring
+- onus
 ---
-# Monitoring | Unprovisioned Onus
+# Monitoring | Unprovisioned ONUs
 
-This view displays the pending provision ONUs in the network's OLTs. It groups the ONTs together by OLT and shows the Frame/Slot/Port, the SN and the model.
+Lists the OLTs with pending ONUs and, for each one, the serial number, model, hardware and software version, since when it has been pending and the validation errors.
 
-![MonitoringUnprovisionedOnus](/img/krill2/monitoring/0501.png)
+![MonitoringUnprovisioned](/img/krill2/monitoring/vue3/list-unprovisioned.png)
 
-The SN is available to copy with just one click.
+From the row you can **copy the serial number** and **enable or disable provisioning**. The list refreshes every 60 seconds.

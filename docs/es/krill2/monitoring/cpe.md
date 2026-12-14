@@ -3,7 +3,7 @@ title: Monitoring | Ficha del CPE
 description: Ficha técnica del CPE
 lang: es-ES
 prev: host
-next: null
+next: search
 tags:
 - krill2
 - módulo
@@ -15,47 +15,53 @@ tags:
 
 [[toc]]
 
-La ficha es el elemento principal de la monitorización de los hosts que hay en Krill. Se genera para cada CPE y para cada equipo de red o servidor.
+Vista orientada a **soporte** para un CPE gestionado por TR-069. Reúne la información de los servicios de Krill, en tiempo real y con histórico, y es desde donde se lanzan las acciones sobre el equipo del cliente.
 
-En la ficha se reúne toda la información obtenida por los diferentes servicios de Krill y se muestra información en tiempo real y también del histórico de aquellos servicios que se guarde registro.
+![MonitoringCPE](/img/krill2/monitoring/vue3/cpe-overview.png)
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0000.png" width=""></p>
+La ficha tiene seis pestañas en el menú izquierdo. 
 
-Desde la ficha se llevan a cabo las acciones sobre los CPEs de reinicio, provisión/desprovisión y reconfiguración. También la de puesta a fábrica, en aquellos equipos que lo permitan.
+- **General**: información básica, servicios y línea de tiempo.
+- **Configuración**: ajustes del equipo, incluidos los de radio WiFi.
+- **Dispositivos**: equipos conectados por LAN y WiFi.
+- **Diagnósticos**: ping, DNS, test de velocidad, traceroute y site survey WiFi.
+- **Gráficas**: métricas del CPE, con gráficas en tiempo real.
+- **Acciones adicionales**: solo aparece si hay acciones configuradas.
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0001.png" width="252"></p>
+::: tip
+Las pestañas Dispositivos, Diagnósticos y Gráficas quedan **desactivadas** si el CPE no ofrece datos para ellas. Diagnósticos también se desactiva si el ACS no responde al ping.
+:::
 
-Desde el desplegable del equipo tenemos disponible información de cuando fue creado y cuando fue actualizado por última vez el equipo y debajo continua mostrando diversa información:
+## Cabecera y acciones
 
-- **Uptime**:  Muestra el tiempo que está operando sin interrupciones desde su último reinicio o apagado
-- **View CPE check info**: Habilita un desplegable en la parte de derecha, en la que muestra información del check
-- **Copy CPE name**: Copia en el portapapeles el nombre del equipo
-- **Links**: Enlace a....
-- **Reboot**: Reinicia la ONT.
-- **Unprovision**: Desprovisiona la ONT. Elimina sus services ports de la OLT.
-- **Reprovision**: Reprovisiona la ONT. Elimina sus services ports de la OLT para justo después insertarlos de nuevo.
-- **Factory**: Pone a fábrica la ONT.
-- **Reconfig**: Reconfigura la ONT con una sesión ACS.
-- **CPE Edition**: Abre en otra pestaña la parte Customer de ese CPE de Krill.
-- **Show in worldmap**: Abre en otra pestaña una búsqueda con ese CPE en la vista Worldmap de Krill.
-- **CDR Table**: Filtra las llamadas del teléfono asociado a ese CPE en la vista CDR de Krill.
-- **CWMP Table**: Filtra las sesiones tr069 de ese CPE en la vista cwmp de Krill.
+En la cabecera se ve el estado del CPE, el teléfono (POTS) asociado y los accesos a *Tareas*, *Historial* y *Línea de tiempo*. El desplegable con el nombre del CPE da acceso a:
 
-La ficha se compone de diferentes partes, es modular. Cada ficha mostrará la información necesaria para cada tipo de equipo. Información asociada a los diferentes servicios del host.
+- **Tiempo de actividad**: tiempo que lleva operando sin interrupciones desde su último reinicio.
+- **Ver información del check del CPE**: muestra en un panel lateral la información del check.
+- **Copiar nombre del CPE**: copia el nombre del equipo al portapapeles.
+- **Reiniciar**: reinicia la ONT.
+- **Desprovisionamiento**: desprovisiona la ONT; elimina sus service ports de la OLT.
+- **Reprovisionamiento**: reprovisiona la ONT; elimina sus service ports y los vuelve a insertar.
+- **Reset. Fábrica**: pone la ONT a fábrica.
+- **Reconfigurar**: reconfigura la ONT con una sesión ACS.
+- **Editar en Clientes**: abre en otra pestaña la parte Customer del CPE.
+- **Mostrar in WorldMap**: abre en otra pestaña una búsqueda con ese CPE en el Worldmap.
+- **Tabla CDR**: filtra las llamadas del teléfono asociado al CPE.
+- **Visor de CWMP**: filtra las sesiones TR-069.
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0002.png" width=""></p>
+## Resumen
 
-## CPE General
+El resumen agrupa en una sola pantalla:
 
-Es el apartado principal e inicial de la ficha para los CPEs, en ella tenemos el histórico, tareas, los dispositivos conectados y timeline de los servicios del host. También los datos técnicos, de registro, del DHCP y telefonía a modo resumen.
+- El **estado** de registro y los **servicios** del CPE como chips de color.
+- Los datos del **cliente** (nombre, dirección y notas), cuando el CPE está asociado a uno.
+- Un esquema del **equipo** con sus puertos, las redes WiFi (SSID) de 2,4 y 5 GHz y el interruptor de Internet/CPE.
+- La **OLT y el puerto** al que está registrada, el perfil de velocidad y las etiquetas de registro.
+- Los datos técnicos (modelo, número de serie, distancia a la OLT), las IPs y las gráficas en tiempo real de **ancho de banda** y de **Tx/Rx**.
 
-### Información principal
+### Línea de tiempo de servicios
 
-Los hosts pueden contener datos técnicos y de registro, así como información de IPs y telefonía. Todos ellos se encuentran agrupados en diversas cajas organizando toda esta información.
-
-### Cronograma de servicios
-
-Cada Host de tipo CPE puede contener diferentes servicios que incluyen los úlitmos mensajes de salida así como sus métricas (cuando estén disponibles), todo ello es renderizado en un Timeline con el histórico de cada uno, añadiendo los eventos más importantes (como IPs o eventos de provisión).
+Cada CPE puede tener varios servicios que incluyen los últimos mensajes de salida y sus métricas (cuando estén disponibles). Se dibujan en una línea de tiempo con el histórico de cada uno, añadiendo los eventos importantes (cambios de IP, eventos de provisión).
 
 Esta es una lista de los servicios más uasdos agrupados por tecnología:
 
@@ -98,36 +104,28 @@ Esta es una lista de los servicios más uasdos agrupados por tecnología:
 * **upstream**: Devuelve los niveles de señal en subida
 * **voice[X]**: Relacionado con el registro de la PBX (soli si el CPE tiene soporte de Voz, la [X] está relacionada con el número del puerto POTS)
 
-## Configuración
+## Ajustes
 
-Ofrece la posibilidad de configurar los canales WIFI , cambiar la potencia de transmisión, cambio de canal, configurar los ajustes del SSID.
-
-<p align="center"><img src="/img/krill2/monitoring/host/-0003.png" width=""></p>
-
-También se muestran las WANs obtenidas de la provisión y del servicio ACS.
-
-<p align="center"><img src="/img/krill2/monitoring/host/-0004.png" width=""></p>
+Permite configurar los canales WiFi, la potencia de transmisión, el cambio de canal y los ajustes de cada SSID. También se muestran las WANs obtenidas de la provisión y del servicio ACS.
 
 ## Dispositivos
 
-Muestra información de los dispositivos conectados al equipo, como son el nombre, banda de frecuencia, SSID, IP, MAC, etc.
-
-<p align="center"><img src="/img/krill2/monitoring/host/-0005.png" width=""></p>
-
+Equipos conectados al CPE por LAN y WiFi, con su nombre, banda de frecuencia, SSID, IP, MAC, etc. El botón Recargar dispositivos pide al equipo una lista actualizada; la fecha indica cuándo se solicitó por última vez.
 
 ## Diagnósticos
 
-Si el CPE lo permite se pueden hacer diversos tests que permiten un diagnóstico rápido del estado de la conexión del cliente y del WiFi que emite el equipo: 
+Si el CPE lo permite, se pueden lanzar tests para un diagnóstico rápido de la conexión del cliente y del WiFi:
 
-- Ping, donde podemos elegir a qué IP hacer el ping desde el equipo. 
-- DNS, donde podemos elegir a qué destino intentar alcanzar vía DNS
-- Site Survey para ver la ocupación de las redes y el ruido en los canales de las antenas del equipo.
-- Test de velocidad, donde podemos comprobar la velocidad del servicio.
-
-<p align="center"><img src="/img/krill2/monitoring/host/-0006.png" width=""></p>
+- **Ping**, eligiendo a qué IP hacerlo desde el equipo.
+- **DNS**, eligiendo el destino a resolver.
+- **Test de velocidad**, para comprobar la velocidad del servicio.
+- **Traceroute**.
+- **Site survey WiFi**, para ver la ocupación de las redes y el ruido en los canales de las antenas.
 
 ## Gráficas
 
-Acceso a la gráfica de ancho de banda cursado, Tx/Rx, Attenuation, Pondesv por el CPE así como cualquier otra métrica relativa al propio Host con histórico de tiempo y posibilidad de escoger las fechas de visualización.
+Ancho de banda cursado, Tx/Rx, atenuación, pondesv y cualquier otra métrica del CPE, con histórico y selección de fechas. Las gráficas pueden mostrarse en tiempo real.
 
-<p align="center"><img src="/img/krill2/monitoring/host/-0007.png" width=""></p>
+## Acciones extra
+
+Solo aparece si hay acciones configuradas para el CPE, por ejemplo elegir entre dos estaciones base de Albentia cercanas para repartir clientes de forma equitativa, o escoger el archivo de actualización de firmware en CPEs Linksys.

@@ -1,6 +1,6 @@
 ---
 title: Monitoring | Alarmas
-description: Listado de alarmas de Host y Servicios.
+description: Qué requiere tu atención ahora mismo.
 lang: es-ES
 prev: /es/krill2/monitoring/
 next: problems
@@ -8,22 +8,29 @@ tags:
 - krill2
 - módulo
 - monitoring
-- alarmas
+- alarms
 ---
 # Monitoring | Alarmas
 
-Búsqueda predefinida que da como resultado las alarmas generadas por Krill de la red ordenadas de mayor a menor nivel de importancia según la afectación.
+Búsqueda predefinida que muestra lo más urgente de tu red: equipos que están caídos y servicios en estado crítico que nadie ha atendido todavía. Aparecen ordenadas de más a menos importantes.
 
-![MonitoringAlarms](/img/krill2/monitoring/0101.png)
+![MonitoringAlarms](/img/krill2/monitoring/vue3/list-all.png)
+
+Para que algo cuente como alarma tiene que cumplir tres condiciones:
+
+- Que el fallo esté **confirmado** (estado hard): ya se ha comprobado varias veces.
+- Que **nadie lo haya gestionado**: ni reconocido ni en parada programada.
+- Que tenga un **impacto de negocio de 2 o más**.
 
 ::: tip
-Se considera alarma para Host aquellos que estén **DOWN** y para servicios los que estén en estado **CRITICAL**.
+Un host se considera alarma cuando está **DOWN** y un servicio cuando está en estado **CRITICAL**. Un servicio en *warning* no es una alarma, pero sí aparece en [Problemas](/es/krill2/monitoring/problems).
 :::
 
-La búsqueda inicial que aparecerá en el cuadro de búsqueda superior filtrará aquellos resultados que estén ya controlados (mediante un **ACK** o un **Downtime**), cuyo estado sea considerado **HARD** y cuyo **business impact** sea mayor o igual a 2:
+El número rojo junto a Alarmas en el menú indica cuántas hay ahora.
 
-```
-alarm:true handled:false hard_state:true business_impact:>=2 type:all
-```
+## Qué puedes hacer
 
-En la parte superior tenemos un selector que nos permite filtrar entre Hosts y Servicios. Así como un selector que nos permite cambiar el criterio de agrupación de resultados por: Buisiness Impact, estado y host.
+- Cambiar entre ver **hosts**, **servicios** o ambos.
+- Agrupar los resultados por impacto de negocio, host, estado o servicio.
+- Afinar con el buscador de la barra superior, por ejemplo por tecnología o ubicación. Hay ejemplos en [Buscar y favoritos](/es/krill2/monitoring/search).
+- Abrir cualquier fila para ver el equipo en su [ficha de host](/es/krill2/monitoring/host).

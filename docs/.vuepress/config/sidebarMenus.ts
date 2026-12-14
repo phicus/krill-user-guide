@@ -34,6 +34,7 @@ const monitoringSidebar = {
             {link: '/krill2/monitoring/host-groups.md', text: 'Host Groups'},
             {link: '/krill2/monitoring/sonar.md', text: 'Sonar'},
             {link: '/krill2/monitoring/unprovisioned-onus.md', text: 'Unprovisioned Onus'},
+            {link: '/krill2/monitoring/pon-status.md', text: 'PONs Status'},
             {link: '/krill2/monitoring/worldmap.md', text: 'Worldmap'},
             {link: '/krill2/monitoring/smart-tree.md', text: 'Smart Tree'},
             {link: '/krill2/monitoring/cwmp-table.md', text: 'CWMP Table'},
@@ -41,6 +42,8 @@ const monitoringSidebar = {
             {link: '/krill2/monitoring/history.md', text: 'History'},
             {link: '/krill2/monitoring/host.md', text: 'Host'},
             {link: '/krill2/monitoring/cpe.md', text: 'CPE'},
+            {link: '/krill2/monitoring/search.md', text: 'Search & bookmarks'},
+            {link: '/krill2/monitoring/glossary.md', text: 'Glossary'},
         ],
     }],
     es: [{
@@ -53,6 +56,7 @@ const monitoringSidebar = {
             {link: '/es/krill2/monitoring/host-groups.md', text: 'Grupos de hosts'},
             {link: '/es/krill2/monitoring/sonar.md', text: 'Sónar'},
             {link: '/es/krill2/monitoring/unprovisioned-onus.md', text: 'Onus no provisionadas'},
+            {link: '/es/krill2/monitoring/pon-status.md', text: 'Estado de los PONes'},
             {link: '/es/krill2/monitoring/worldmap.md', text: 'Worldmap'},
             {link: '/es/krill2/monitoring/smart-tree.md', text: 'Smart Tree'},
             {link: '/es/krill2/monitoring/cwmp-table.md', text: 'Tabla CWMP'},
@@ -60,6 +64,8 @@ const monitoringSidebar = {
             {link: '/es/krill2/monitoring/history.md', text: 'Histórico'},
             {link: '/es/krill2/monitoring/host.md', text: 'Ficha del Host'},
             {link: '/es/krill2/monitoring/cpe.md', text: 'CPE'},
+            {link: '/es/krill2/monitoring/search.md', text: 'Buscar y favoritos'},
+            {link: '/es/krill2/monitoring/glossary.md', text: 'Glosario'},
         ]
     }]
 }

@@ -15,140 +15,77 @@ tags:
 
 [[toc]]
 
-La ficha es el elemento principal de la monitorización de los hosts que hay en Krill. Se genera para cada CPE y para cada equipo de red o servidor.
+La ficha es el elemento principal de la monitorización de los hosts de Krill. Se genera para cada equipo de red o servidor (para los CPE hay una ficha específica) y se abre desde cualquier lista.
 
-En la ficha se reúne toda la información obtenida por los diferentes servicios de Krill y se muestra información en tiempo real y también del histórico de aquellos servicios que se guarde registro.
+Reúne la información obtenida por los servicios de Krill, en tiempo real y con el histórico de aquellos de los que se guarda registro.
 
-![MonitoringHostEvents](/img/krill2/monitoring/host/0000.png)
+![MonitoringHost](/img/krill2/monitoring/vue3/host-overview.png)
 
-Desde la ficha se llevan a cabo las acciones sobre los CPEs de reinicio, provisión/desprovisión y reconfiguración. También la de puesta a fábrica, en aquellos equipos que lo permitan.
+Una barra de pestañas da acceso a cada aspecto del host. En el caso de las pestañas que no tienen contenido para ese host se ocultan o se desactivan. En la cabecera se ve el nombre, el tipo de equipo y su estado, y a la derecha:
 
-<p align="center"><img src="/img/krill2/monitoring/host/0001.png" width="252"></p>
+- La valoración de **impacto de negocio** que se muestra usando iconos de estrellas.
+- El conmutador de **actualización automática**: la página se refresca sola periódicamente y se puede desactivar desde aquí.
+- El menú **Acciones**.
 
-Desde el desplegable Actions tenemos disponibles todas las acciones para ese equipo en concreto. Para un CPE de GPON tenemos las siguientes acciones:
+## Acciones
 
-- **Recheck**: Comprueba el estado del host y sus servicios en ese momento.
-- **Acknowledge**: Configura un ACK para ese host.
-- **Schedule a downtime**: Configura un downtime para ese host.
-- **Reboot**: Reinicia la ONT.
-- **Unprovision**: Desprovisiona la ONT. Elimina sus services ports de la OLT.
-- **Reprovision**: Reprovisiona la ONT. Elimina sus services ports de la OLT para justo después insertarlos de nuevo.
-- **Factory**: Pone a fábrica la ONT.
-- **Reconfig**: Reconfigura la ONT con una sesión ACS.
-- **CPE Edition**: Abre en otra pestaña la parte Customer de ese CPE de Krill.
-- **Show in worldmap**: Abre en otra pestaña una búsqueda con ese CPE en la vista Worldmap de Krill.
-- **CDR Table**: Filtra las llamadas del teléfono asociado a ese CPE en la vista CDR de Krill.
-- **CWMP Table**: Filtra las sesiones tr069 de ese CPE en la vista cwmp de Krill.
+Desde el desplegable **Acciones** se hacen las acciones sobre ese equipo:
 
-La ficha se compone de diferentes partes, es modular. Cada ficha mostrará la información necesaria para cada tipo de equipo. Información asociada a los diferentes servicios del host.
+- **Volver a comprobar**: comprueba el estado del host y sus servicios en ese momento.
+- **Reconocer**: *reconoce* el problema, marcándolo como visto para que deje de contar como pendiente.
+- **Programe un tiempo de inactividad**: programa una *parada*, un periodo en el que el host no se vigila a efectos de alarma.
 
-<p align="center"><img src="/img/krill2/monitoring/host/0002.png" width="52"></p>
+Según el tipo de equipo se añaden otras, como reiniciar, provisionar/desprovisionar o reconfigurar.
 
-## CPE Monitor
+## Monitor del host
 
-Es el apartado principal e inicial de la ficha para los CPEs, en ella tenemos el histórico y timeline de los servicios del host. También los datos técnicos, de registro, del DHCP y telefonía a modo resumen en la parte superior.
+Es la pestaña inicial (*Monitor OLT* en la imagen; *Monitor CPE* en un CPE). Se organiza en bloques; solo aparecen los que aplican a ese tipo de host.
 
-### Información principal
+**Datos técnicos.** Modelo, ubicación y los identificadores del equipo que tenga definidos: *Remote ID*, *DSN*, MAC, MAC de WAN, MAC de MTA y usuario PPPoE. En el número de serie hay un botón para alternar entre hexadecimal y ASCII. Si el host tiene información adicional, se muestra aquí.
 
-Los hosts pueden contener datos técnicos y de registro, así como información de IPs y telefonía. Todos ellos se encuentran agrupados en diversas cajas organizando toda esta información.
+**Registros** (solo en CPEs). Dónde está registrado el equipo: la OLT, el PON y el ID de la ONU, junto con el estado de registro, las etiquetas, la fecha de caducidad y el tiempo de actividad.
+- El menú junto a la OLT enlaza a su ficha, a Matrix, al Smart Tree de esa OLT y al estado del PON.
+- Pulsar el PON abre directamente el estado de sus ONUs.
+- Pulsar un estado de registro abre el listado de *All* de los hosts con ese mismo estado.
 
-### Services Timeline
+**IPs.** Todas las direcciones del equipo, cada una con su tipo y su origen (por ejemplo, DHCP o CWMP). Desde el menú de cada IP se puede abrirla en otra pestaña o copiarla.
 
-Cada Host de tipo CPE puede contener diferentes servicios que incluyen los úlitmos mensajes de salida así como sus métricas (cuando estén disponibles), todo ello es renderizado en un Timeline con el histórico de cada uno, añadiendo los eventos más importantes (como IPs o eventos de provisión).
+**Teléfonos** (solo en CPEs). Los puertos POTS con su número, si tienen extensión de PBX y si tienen buzón de voz. Un botón abre las llamadas de ese teléfono en la tabla de CDRs.
 
-Esta es una lista de los servicios más uasdos agrupados por tecnología:
+**Línea de tiempo de LiveStatus.** Una línea de tiempo con el estado de cada servicio y su último mensaje de salida, junto a los eventos más importantes (IPs, provisión…). Se puede filtrar por servicio, cambiar el rango de fechas y activar el zoom. Dos botones abren la **Tabla de registros** (cambios de estado, con buscador) y la **Tabla de eventos** (con sus datos).
 
-**GPON**:
-* **dhcp**: Devuelve la información de la IP (solamente si la IP ha sido gestionada internamente por el servidor DHCP de Phicus)
-* **pppoe/ipoe**: Obtiene la información del accounting de Radius (solo si la sesión ha sido proporcionada internamente por el servidor Radius de Phicus)
-* **provision**: Retorna la información de registro (solo si la provisión es realizada por Krill)
-* **qos**: Obtiene la calidad de servicio, snr (el ratio de señal/ruido) y otros parámetros (solo si Krill monitoriza el QoS del CPE)
-* **tr069**: Retorna la información de las sesiones ACS (solo si el CPE implementa el protocolo TR069)
-* **txrx**: Obtiene los parámetros de transmisión y recepción de señal
-* **voice[X]**: Relacionado con el registro de la PBX (soli si el CPE tiene soporte de Voz, la [X] está relacionada con el número del puerto POTS)
+**Gráficos en tiempo real.** Ancho de banda, Tx/Rx y QoS, cuando el equipo ofrece esas métricas.
 
-**DOCSIS**:
-* **docsis**: Obtiene los canáles inválidos para downstream/upstream.
-* **dhcp**: Devuelve la información de la IP (solamente si la IP ha sido gestionada internamente por el servidor DHCP de Phicus)
-* **downstream**: Devuelve los niveles de señal en bajada
-* **provision**: Retirna la información de registro (solo si la provisión es realizada por Krill)
-* **qos**: Obtiene la calidad de servicio, snr (el ratio de señal de ruido) y otros parámetros (solo si Krill monitoriza el QoS del CPE)
-* **tr069**: Retorna la información de las sesiones ACS (solo si el CPE implementa el protocolo TR069)
-* **upstream**: Devuelve los niveles de señal en subida
-* **voice[X]**: Relacionado con el registro de la PBX (soli si el CPE tiene soporte de Voz, la [X] está relacionada con el número del puerto POTS)
+Para la lista de servicios habituales de cada tecnología consulta la ficha del CPE.
 
-**G.HN**:
-* **dhcp**: Devuelve la información de la IP (solamente si la IP ha sido gestionada internamente por el servidor DHCP de Phicus)
-* **pppoe**: Obtiene la información del accounting de Radius (solo si la sesión ha sido proporcionada internamente por el servidor Radius de Phicus)
-* **qos**: Obtiene la calidad de servicio, snr (el ratio de señal de ruido) y otros parámetros (solo si Krill monitoriza el QoS del CPE)
-* **setup**: Retorna la longitud del cable y el snr (el ratio de señal/ruido)
-* **tr069**: Retorna la información de las sesiones ACS (solo si el CPE implementa el protocolo TR069)
-* **voice[X]**: Relacionado con el registro de la PBX (soli si el CPE tiene soporte de Voz, la [X] está relacionada con el número del puerto POTS)
+## Servicios
 
-**WIMAX**:
-* **dhcp**: Devuelve la información de la IP (solamente si la IP ha sido gestionada internamente por el servidor DHCP de Phicus)
-* **info**: Obtiene el modelo del CPE y la versión de firmware
-* **downstream**: Devuelve los niveles de señal en bajada
-* **pppoe**: Obtiene la información del accounting de Radius (solo si la sesión ha sido proporcionada internamente por el servidor Radius de Phicus)
-* **qos**: Obtiene la calidad de servicio, snr (el ratio de señal de ruido) y otros parámetros (solo si Krill monitoriza el QoS del CPE)
-* **radio**: Obtiene el tiempo de la señal en el aire y los datos tanto de subida como de bajada
-* **setup**: Retorna la distancia hasta el AP así como el tiempo que está UP
-* **tr069**: Retorna la información de las sesiones ACS (solo si el CPE implementa el protocolo TR069)
-* **upstream**: Devuelve los niveles de señal en subida
-* **voice[X]**: Relacionado con el registro de la PBX (soli si el CPE tiene soporte de Voz, la [X] está relacionada con el número del puerto POTS)
+Detalle de los servicios del host. A la izquierda, la lista con su estado y un buscador; a la derecha, el servicio elegido con tres pestañas:
 
-## Administrative
+![MonitoringHostServices](/img/krill2/monitoring/vue3/service-overview.png)
 
-Información de la parte administrativa del customer: su nombre, dirección, posición en el mapa, comentarios, etc.
+- **Información**: desde cuándo está en ese estado, la salida del último check, cuándo fue el último y el próximo, el comando de check, su duración, el intervalo y los intentos máximos, y las métricas (*Performance Data*) cuando las hay. Desde aquí se puede **reconocer** el servicio, **programar una parada** o **relanzar el check**.
+- **Gráficas**: gráficas de las métricas del servicio.
+- **Historial**: cambios de estado del servicio.
 
-## Technology
+## Gráficas
 
-Información técnica del host así como listados de Services Ports y WANs obtenidas de la provisión y del servicio ACS.
+Gráfica del ancho de banda y de cualquier otra métrica del host, con histórico y selección de fechas. Hay un buscador de gráficas y se puede alternar entre host y servicios.
 
-![MonitoringHostEvents](/img/krill2/monitoring/host/0004.png)
+## Historial
 
-## Device 
+Cambios de estado y notificaciones enviadas del host. Un conmutador muestra u oculta las notificaciones y se puede ampliar el rango cargando más días.
 
-Información relacionada con el equipo instalado, la ONT. Posibilita llevar a cabo tests de diagnóstico de WiFi y ver el estado de las interfaces eth del router de una forma más visual e intuitiva.
+![MonitoringHostHistory](/img/krill2/monitoring/vue3/host-history.png)
 
-![MonitoringHostEvents](/img/krill2/monitoring/host/0005.png)
+## Otras pestañas
 
-## Services
+Aparecen solo cuando el tipo de host las ofrece:
 
-Información detallada sobre los servicios del host. Datos sobre el último check, fechas de realización, mensajes de salida, métricas, así cómo gráfico e histórico de los cambios de estado.
+- **Administrativo**: parte administrativa del cliente (nombre, dirección, posición en el mapa) y las **notas** del host.
+- **Tecnología**: información técnica del host y listados de puertos de servicio y WANs obtenidos de la provisión y del ACS.
+- **Dispositivo**: el equipo instalado y sus puertos, con las pestañas *Información* y *Dispositivos Lan*.
+- **Diagnósticos**: tests de diagnóstico en los equipos que los permiten; si no, se indica que el host no puede lanzarlos.
+- **Acciones adicionales**: acciones adicionales configuradas para el host.
 
-![MonitoringHostEvents](/img/krill2/monitoring/host/0006.png)
-
-## Diagnostics
-
-Si el CPE lo permite se pueden hacer diversos tests que permiten un diagnóstico rápido del estado de la conexión del cliente y del WiFi que emite el equipo: 
-
-- Ping, donde podemos elegir a qué IP hacer el ping desde el equipo. 
-- DNS, donde podemos elegir a qué destino intentar alcanzar vía DNS
-- Site Survey para ver la ocupación de las redes y el ruido en los canales de las antenas del equipo.
-
-![MonitoringHostEvents](/img/krill2/monitoring/host/0007.png)
-
-## Graphs
-
-Acceso a la gráfica de ancho de banda cursado por el CPE así como cualquier otra métrica relativa al propio Host con histórico de tiempo y posibilidad de escoger las fechas de visualización.
-
-![MonitoringHostEvents](/img/krill2/monitoring/host/0008.png)
-
-## History
-
-Histórico de eventos y envío de notificaciones del host/CPE
-
-![MonitoringHostEvents](/img/krill2/monitoring/host/0009.png)
-
-## Extra actions
-
-Se trata de un selector para poder elegir entre la BS de Albentia que elegir en caso de proximidad, de forma que no se haga automático, sino que se permita una selección de uno o de otro
-para poder equilibrar.
-
-De esta forma si tenemos EB_A y EB_B en una misma torre, podremos priorizar la conexión a la EB_A o la EB_B de forma que podamos repartir clientes de manera equitativa y no de forma
-automática como ocurría hasta ahora para Albentia.
-
-![MonitoringHostEvents](/img/krill2/monitoring/host/0010.png)
-
-También es posible elegir en caso de Linksys el archivo de actualización que se quiere insertar en el CPE.
+![MonitoringHostDevice](/img/krill2/monitoring/vue3/host-device.png)

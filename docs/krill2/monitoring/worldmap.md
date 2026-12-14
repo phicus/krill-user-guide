@@ -1,8 +1,8 @@
 ---
-title: Monitoring | Worldmap
-description: World map with the location of the different network's devices.
+title: Monitoring | WorldMap
+description: World map with the position of the various network devices.
 lang: en-US
-prev: /krill2/monitoring/unprovisioned-onus
+prev: /krill2/monitoring/pon-status
 next: /krill2/monitoring/smart-tree
 tags:
 - krill2
@@ -10,18 +10,20 @@ tags:
 - monitoring
 - worldmap
 ---
-# Monitoring | Worldmap
+# Monitoring | WorldMap
 
-This view shows the location of the network's devices and paints them with green or red depending on their condition.
+The hosts of the filter on a map.
 
-![MonitoringWorldmap](/img/krill2/monitoring/0601.png)
+![MonitoringWorldmap](/img/krill2/monitoring/vue3/list-worldmap.png)
 
-The main search includes only the devices with Business Impact > 2, which gives us as a result the network's core devices.
-
-::: tip
-We can search the devices registered on a specific OLT's PON, and it will show its condition, for example, the following search will return the hosts that are registered in the Frame/Slot/Port **0/5/2** of the OLT **oltCEEIM**:
-
-```
-regtag:0/5/2 regtag:oltCEEIM type:host
-```
+::: warning
+If the search returns more results than the limit, only the first ones are drawn and a notice says so: you have to narrow the filter. Hosts without coordinates are counted separately.
 :::
+
+Map options:
+
+- Show the customer data.
+- Show the host name.
+- Fit the zoom to the markers / automatic zoom.
+- Center on the user's position.
+- Show or hide the NAPs.

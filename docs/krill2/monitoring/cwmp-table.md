@@ -1,6 +1,6 @@
 ---
-title: Monitoring | CWMP Table
-description: Network's TR069 sessions' list.
+title: Monitoring | CWMP table
+description: List of TR069 sessions of the network.
 lang: en-US
 prev: /krill2/monitoring/smart-tree
 next: /krill2/monitoring/host-events
@@ -11,20 +11,10 @@ tags:
 - cwmp
 - tr069
 ---
-# Monitoring | CWMP Table
+# Monitoring | CWMP table
 
-This views shows the information of the TR069 sessionss that Krill has had with the different ONUs/routers in the network.
+CWMP (TR-069) sessions of the CPEs, filterable by address, manufacturer, model, software version, type and time.
 
-It shows the cpeID, the tr069 WAN IP address, the manufacturer of the device, the model that the device is associated with, the device's software version, the kind of session and the time it started and ended.
+![MonitoringCWMP](/img/krill2/monitoring/vue3/list-cwmp.png)
 
-![MonitoringCWMPTable](/img/krill2/monitoring/0801.png)
-
-When the arrow icon on the left is clicked, the recived data information will be shown for that session.
-
-When the menu that is on top and on the right of options is displayed we can put filters to have an accurate search. For example we can look for the tr069 sessions of a device by entering its CPEid.
-
-<p align="center"><img src="/img/krill2/monitoring/0802.png" width="300"></p>
-
-When the date menu is displayed we can choose the time frame in which we want to look for the sesions.
-
-<p align="center"><img src="/img/krill2/monitoring/0803.png" width="500"></p>
+From each row you can go to the host. When you arrive from a CPE the table comes filtered by it, and **"View all CWMP entries"** removes that filter.

@@ -12,23 +12,24 @@ tags:
 ---
 # Monitoring | Histórico
 
-Listado de los diversos cambios de estado que tienen los hosts y servicios de la red así como el envío de notificaciones a los diversos medios configurados: Slack, email, móvil, etc.
+Registro de lo que ha ocurrido en la red: los **cambios de estado** de los hosts y servicios, o las **notificaciones** que Icinga ha generado por ellos, dentro de un rango de fechas.
 
-![MonitoringHostEvents](/img/krill2/monitoring/1001.png)
+![MonitoringHistory](/img/krill2/monitoring/vue3/list-history.png)
 
-En la parte superior tenemos un selector para mostrar el histórico de cambios de estado o de envío de notificaciones.
+::: tip 
+Puedes Filtrar por tipo de resultado, nombre de host y de servicio, rango de fechas y filtros avanzados. También puedes exportar a CSV el listado visualizado.
+:::
 
-Podemos filtrar el tipo de resultados a host o servicio desde la barra superior, así como filtrar por el nombre de cualquiera de ellos.
+## Estados y notificaciones
 
-<p align="center"><img src="/img/krill2/monitoring/1002.png" width="500"></p>
+El selector de la barra superior alterna entre dos listados:
 
-También podemos filtrar a través del botón derecho de la barra de herramientas por los siguientes atributos:
+- **Estados**: cada cambio de estado, con el host, el servicio, el estado actual y el anterior, el tipo de estado (soft o hard), el intento y la salida de la comprobación.
+- **Notificaciones**: cada aviso generado, con su tipo, si se ha notificado a algún contacto y la salida.
 
-- Estado
-- Último estado HARD
-- Business Impact
-- Host Groups
+Los tipos de notificación son: problema, problema admitido, recuperación, personalizado, inicio y fin de intermitencia (*flapping*), e inicio, fin y eliminación de parada.
 
-<p align="center"><img src="/img/krill2/monitoring/1003.png" width="500"></p>
-
+::: tip
+En *Notificaciones*, la casilla de la columna de contactos indica si **se notificó a algún contacto**. La vista no muestra por qué medio se envió el aviso (correo, Slack, móvil…).
+:::
 

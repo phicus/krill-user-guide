@@ -12,34 +12,28 @@ tags:
 ---
 # Monitoring | Matrix
 
-Matrix is a list of devices and services that allows us to see in the same place all the metrics registered in them as well as the hosts' registering or administrative information.
+Matrix is a comparison table of the elements found, with **one column per metric**, which lets you see at once the registered metrics and the registration or administrative data of the hosts.
 
-If we access Matrix without a predefined search, by default, we are going to see a list with favorites and the last searches that have been made to limit the posible results.
+Without any search it shows no data: you have to search for something in the top bar or use one of the bookmarks. The screen offers the global bookmarks and the latest searches made.
 
-![MonitoringSmartTree](/img/krill2/monitoring/1101.png)
+![MonitoringMatrixEmpty](/img/krill2/monitoring/vue3/list-matrix.png)
 
-Once we have made any search, we will be able to see a list similar to this one:
+Once a search is made, the results table is shown, along with how many elements were found and how long the query took.
 
-![MonitoringSmartTree](/img/krill2/monitoring/1102.png)
+From the header you can:
 
-Based on the search, if its a host or a service, there are different column groups that are going to be displayed automatically, and others that are going to be added, also automatically, based on the services and metrics available.
-The basic columns are:
+- Switch between **Hosts** and **Services**.
+- Choose the visible columns. Some groups load automatically depending on whether the search is for hosts or services, and others are added according to the existing services and metrics.
+- Sort by a metric.
+- **Export the result to CSV**.
+- Enable automatic refresh.
 
-- Host/Servicio
-- Date of the last change
-- Down/Up bandwidth*
-- IP Address*
-
-The columns marked with an * appears only on the Hosts results.
+The basic columns are Host/Service, date of the last change and, for hosts only, download/upload bandwidth and IP address.
 
 ::: tip
-We can quickly filter the results among **Host** and **Services** by clicking the selector that appears on the top.
+The *Registration* and *Administrative* column groups, which are only shown for hosts, group the OLT or CMTS where the device is registered, the serial number, the MAC, the upload/download profiles, the model and the customer data.
 :::
 
-If we want to show or hide the different column groups, we can do it using the selector that appears on the top:
+## Bookmarks
 
-![MonitoringSmartTree](/img/krill2/monitoring/1103.png)
-
-::: tip
-The Administrative and Registering column groups, that are only shown for the Hosts, have information regarding the OLT or CMTS in which the devices are registered, the Serial Number, MAC, upstream/downstream profiles, models, as well as the customer information, etc.
-:::
+Matrix comes with six predefined bookmarks in the side menu; all of them filter by services and sort by business impact. They are described in [Search and bookmarks](/krill2/monitoring/search#matrix-bookmarks).

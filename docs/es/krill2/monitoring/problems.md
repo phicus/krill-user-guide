@@ -8,22 +8,16 @@ tags:
 - krill2
 - módulo
 - monitoring
-- problemas
+- problems
 ---
 # Monitoring | Problemas
 
-Búsqueda predefinida que da como resultado los problemas de la red ordenados de mayor a menor nivel de importancia según la afectación.
+La búsqueda predefinida **Problemas** funciona igual que [Alarmas](/es/krill2/monitoring/alarms) (problemas no gestionados, en estado hard y con impacto de negocio de 2 o más), pero aplicada a los problemas.
 
-![MonitoringProblems](/img/krill2/monitoring/0201.png)
+![MonitoringProblems](/img/krill2/monitoring/vue3/list-all.png)
 
 ::: tip
 Se considera problema todo aquello que no esté **UP** de cara a los hosts y no esté **OK** para los servicios.
 :::
 
-La búsqueda inicial que aparecerá en el cuadro de búsqueda superior filtrará aquellos resultados que estén ya controlados (mediante un **ACK** o un **Downtime**), cuyo estado sea considerado **HARD** y cuyo **business impact** sea mayor o igual a 2:
-
-```
-problem:true handled:false hard_state:true business_impact:>=2 type:all
-```
-
-Al igual que en la vista Alarms, en la parte superior tenemos un selector que nos permite filtrar entre Hosts y Servicios. Así como un selector que nos permite cambiar el criterio de agrupación de resultados por: Buisiness Impact, estado y host.
+Se ordena igualmente por impacto de negocio, de modo que lo más importante queda arriba, y se puede acotar con el resto de filtros (estado, grupo, tecnología, ubicación…).
