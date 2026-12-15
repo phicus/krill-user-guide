@@ -42,8 +42,8 @@ The list can be sorted and exported to CSV. The **Realm** selector shows the pro
 
 ## Editing and deleting
 
-- The pencil in the **Actions** column opens the same form with the profile's data. Changes are saved with **Update**.
-- The bin deletes the profile after asking for confirmation. You can also tick several and use **Delete selected**. The action cannot be undone.
+- The pencil in the **Actions** column opens the same form with the profile's data. Changes are saved with **Update CPE Profile**.
+- The bin deletes the profile after asking for confirmation. You can also tick several and use Delete selected. The action cannot be undone.
 
 ::: warning
 The plan assigned to a CPE must also be defined on the network equipment that applies it, such as the OLT on GPON.

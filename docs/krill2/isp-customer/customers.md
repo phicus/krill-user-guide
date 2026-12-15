@@ -13,6 +13,8 @@ tags:
 ---
 # ISP Customer | Customers
 
+The main Customers view shows the list of customers grouped by Realm (there can be one or more Realms), and in it you can make bulk changes by selecting several at once.
+
 A **customer** is the person or entity CPEs hang from. To create a CPE, the customer it belongs to must exist first.
 
 ## The customers list
@@ -50,7 +52,7 @@ Deleting a customer also deletes **all of their CPEs and POTS lines**. The confi
 | **External ID** | The customer's identifier in another system, such as the national ID or the CRM/ERP ID. |
 | **Country**, **City**, **Locality** and **Postal Code** | The customer's location. City and locality are picked from the ones defined. |
 | **Address** | The customer's address, not the address of their CPEs. |
-| **Latitude** and **Longitude** | The customer's coordinates. |
+| **Latitude** and **Longitude** | The customer's coordinates. They are filled in automatically when you choose a proposed address. |
 | **Comment** | Anything useful to contact the customer, such as a phone number. |
 
 While you type the address, the **Customer Address** section looks for matches and shows a map with a list of proposed **Addresses**:

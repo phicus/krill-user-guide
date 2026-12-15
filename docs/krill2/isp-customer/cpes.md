@@ -87,14 +87,14 @@ The customer and the model are required. After creating, the CPE's edit page ope
 
 The header shows the CPE name, the customer (a button that opens their page) and the **Monitor** button, which opens the CPE in Monitoring, and **Update**, which saves the changes. The **History** tab collects the changes made to the CPE.
 
-The **Basic Data** tab is organised in sections:
+The **Basic Data** tab is organized in sections:
 
 ### Basic Data
 
 | Field | What it is for |
 | --- | --- |
 | **Technology** and **CPE Models** | Device technology and model, grouped by manufacturer. |
-| **Serial Number** | GPON: the device serial (GPON-SerialNumber). It synchronises the terminal with the OLT. |
+| **Serial Number** | GPON: the device serial (GPON-SerialNumber). It synchronizes the terminal with the OLT. |
 | **DSN** | On ZTE, the serial number prefixed with `ZTE`, which links the ONT to TR-069. |
 | **MAC**, **MTA/ATA MAC** and **Wan MAC** | Device addresses. For WiMAX, DOCSIS and G.HN the MAC identifies the CPE and lets it get an IP. |
 | **Remote ID** | The CPE's remote identifier. Up to 30 characters. |
@@ -133,7 +133,7 @@ The **Basic Data** tab is organised in sections:
 
 The device's topology and location data:
 
-- **Topology**: the CTO it is connected to or any outside plant data. On GPON, with the syntax used to identify fibres.
+- **Topology**: the CTO it is connected to or any outside plant data. On GPON, with the syntax used to identify fibers.
 - **External ID**: the device identifier in another system.
 - **Country**, **City**, **Locality**, **Postal Code** and **Address** of the installed device.
 - **Latitude** and **Longitude**. The map proposes addresses and lets you set the position by clicking on it, as in the customer page.

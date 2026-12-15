@@ -1,5 +1,5 @@
 ---
-title: ISP Customer | POTSes
+title: ISP Customer | POTs
 description: Phone lines list.
 lang: en-US
 prev: /krill2/isp-customer/cpes
@@ -14,7 +14,7 @@ tags:
 ---
 # ISP Customer | POTs
 
-A **POTS** line (*Plain Old Telephone Service*) is a phone line of a CPE. This list gathers all the lines of the selected realm so you can see them at a glance and reach their editing quickly.
+A **POT** (POTS, *Plain Old Telephone Service*) is a phone line of a CPE. This list gathers all the lines of the selected realm so you can see them at a glance and reach their editing quickly.
 
 ![POTs list](/img/krill2/isp-customer/vue3/pots.png)
 
@@ -27,7 +27,7 @@ A **POTS** line (*Plain Old Telephone Service*) is a phone line of a CPE. This l
 | **CLI** | The line's phone number. |
 | **Label** | A name or identifier for the line. |
 | **SIP Username** and **SIP Password** | Registration credentials. |
-| **PBX Ext.** | Whether the line is an extension of the virtual PBX (*Yes* or *No*). |
+| **PBX Ext.** | Whether the line is an extension of the virtual PBX. |
 | **Context** | The call context applied to it. |
 | **Language** | Spanish, English, French, German, Italian, Portuguese or Catalan. |
 | **DTMF**, **Voicemail**, **Voicemail password** and **Billing profile** | The remaining line settings, available in the column selector. |
