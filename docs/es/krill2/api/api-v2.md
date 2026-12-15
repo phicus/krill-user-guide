@@ -154,7 +154,6 @@ X-Frame-Options: DENY
                     "events": "/api/v2/cpes/350/events",
                     "info": "/api/v2/cpes/350/info",
                     "links": "/api/v2/cpes/350/links",
-                    "livestatus": "/api/v2/cpes/350/livestatus",
                     "logs": "/api/v2/cpes/350/logs",
                     "model": "/api/v2/cpes/350/model",
                     "potses": "/api/v2/cpes/350/potses",
@@ -228,7 +227,7 @@ Los cambios sobre las URLs y la paginación en cuanto a las respuestas para `cus
 
 ## Jerarquía
 
-La API-REST de Krill está organizada bajo `https://<hostname>/api/v2/`. La estructura de las URLs está dividida por aplicación o módulo, accediendo desde el módulo inicial/root, por ejemplo: isp, pbx, monitoring, auth, me, installer, oratio, gpon, docsis, rubik, acs, tagger, wimax, kermit y logger. Dentro de cada aplicación existen diferentes recursos disponibles.
+La API-REST de Krill está organizada bajo `https://<hostname>/api/v2/`. La estructura de las URLs está dividida por aplicación o módulo, accediendo desde el módulo inicial/root, por ejemplo: isp, pbx, monitoring, auth, me, installer, oratio, gpon, docsis, rubik, acs, tagger, kermit y logger. Dentro de cada aplicación existen diferentes recursos disponibles.
 
 ## Endpoints
 
@@ -504,12 +503,6 @@ Crea y gestiona etiquetas (tags) que se pueden vincular a otros objetos de Krill
 Ejemplos de endpoints:
  - `GET /api/v2/tagger/tags/` — listar/crear tags
  - `GET /api/v2/tagger/links/` — objetos vinculados a un tag
-
-### WiMAX
-
-Endpoint: `/api/v2/wimax`
-
-Información sobre los puntos de acceso WiMAX y las estaciones conectadas a ellos.
 
 ### IP leases
 

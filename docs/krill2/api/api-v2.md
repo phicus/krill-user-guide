@@ -154,7 +154,6 @@ X-Frame-Options: DENY
                     "events": "/api/v2/cpes/350/events",
                     "info": "/api/v2/cpes/350/info",
                     "links": "/api/v2/cpes/350/links",
-                    "livestatus": "/api/v2/cpes/350/livestatus",
                     "logs": "/api/v2/cpes/350/logs",
                     "model": "/api/v2/cpes/350/model",
                     "potses": "/api/v2/cpes/350/potses",
@@ -228,7 +227,7 @@ Changes about urls and paginated response are the same for `customers` and `pots
 
 ## Hierarchy
 
-Krill's entire REST API is organized under `https://<hostname>/api/v2/`. The URL structure is divided at the root level by application, such as: isp, pbx, monitoring, auth, me, installer, oratio, gpon, docsis, rubik, acs, tagger, wimax, kermit and logger. Within each application exists diferent resources to use.
+Krill's entire REST API is organized under `https://<hostname>/api/v2/`. The URL structure is divided at the root level by application, such as: isp, pbx, monitoring, auth, me, installer, oratio, gpon, docsis, rubik, acs, tagger, kermit and logger. Within each application exists diferent resources to use.
 
 ## Endpoints
 
@@ -504,12 +503,6 @@ Create and manage tags that can be linked to other Krill objects.
 Example endpoints:
  - `GET /api/v2/tagger/tags/` — list/create tags
  - `GET /api/v2/tagger/links/` — objects linked to a tag
-
-### WiMAX
-
-Endpoint: `/api/v2/wimax`
-
-Information about WiMAX access points and their connected stations.
 
 ### IP leases
 

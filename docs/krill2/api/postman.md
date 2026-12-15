@@ -96,7 +96,6 @@ Response (Sample: `/api/v2/isp/cpes/?external_id=pim0585&realm=pim`)):
           "events": "/api/v2/isp/cpes/585/events",
           "cdrs": "/api/v2/isp/cpes/585/events?type=cdr",
           "logs": "/api/v2/isp/cpes/585/logs",
-          "livestatus": "/api/v2/isp/cpes/585/livestatus",
           "links": "/api/v2/isp/cpes/585/links",
           "info": "/api/v2/isp/cpes/585/info",
           "cwmp_info": "/api/v2/isp/cpes/585/cwmp_info"
