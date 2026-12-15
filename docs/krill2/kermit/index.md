@@ -18,6 +18,10 @@ tags:
 
 ![Kermit overview](/img/krill2/kermit/vue3/dashboard.png)
 
+::: tip Screenshots
+The screenshots in this guide were taken with the English interface and test data. In Spanish, the labels are the ones quoted in the text.
+:::
+
 ## Basic concepts
 
 | Concept | What it is |
