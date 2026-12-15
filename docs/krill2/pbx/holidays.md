@@ -1,6 +1,6 @@
 ---
 title: PBX | Holidays
-description: Holidays' management.
+description: "Holiday calendar applied by PBXs: creation, editing and deletion."
 lang: en-US
 prev: /krill2/pbx/cdrs
 next: /krill2/pbx/contexts
@@ -8,26 +8,52 @@ tags:
 - krill2
 - module
 - pbx
+- holidays
 ---
 # PBX | Holidays
 
-Here we can manage the holiday days our PBX is going to use to forward the calls, grouped by Realm (a network can have one or more Realms).
+**Holidays** are the days on which PBXs apply the **Holidays** destination of their incoming calls. This list is shared by all PBXs and does not depend on the realm; afterwards, each PBX chooses which ones apply to it in its **Holidays** field (see [the PBX page](/krill2/pbx/pbxs.html#main-configuration)).
 
-![PBX Holidays](/img/krill2/pbx/0501.png)
+![Holidays list](/img/krill2/pbx/vue3/holidays.png)
 
-From the bar on the top we can add our holiday days or if we select a lot of them through the selector that is on the list, we can delete them at the same time.
+## The list
 
-<p align="center"><img src="/img/krill2/pbx/0502.png" width="500"></p>
+Each row is a holiday. The columns are **Actions** (pencil to edit and trash can to delete), **ID**, **Day** and **Comment**. The list is sorted by **Day**.
 
-To add a new holiday we have to click on the button on the top and fill in the two blanks that the form has:
+The **Day** column can use these formats:
 
-- **Day**: Day and month of the year, separated by `/`.
-- **Comment**: Tag that identifies the holiday.
+| Format | Meaning | Example |
+| --- | --- | --- |
+| `day/month` | A single day, repeated every year. | `25/12` |
+| `day/month-day/month` | A date range, repeated every year. | `1/8-15/8` |
+| `$easter$` | The movable Easter holiday. The system calculates the date for each year. | `$easter$` |
 
-::: tip
-If we specify the date as `$easter$` the system will apply automatically the **Good Friday**, regardless the day of the month it is celebrated every year.
+## Adding a holiday
+
+1. Click **Add new Holiday…**.
+2. In **Day**, pick the date with the calendar buttons of the field: the first for a single **day** and the second for a **date range**. Confirm the picker with **Add day** or **Add date range**. The field is not typed by hand when creating.
+3. Type the **Comment**, the label that identifies the holiday.
+4. Click **Add Holiday**.
+
+The button is only enabled when there is a day and a comment.
+
+### Adding Easter
+
+To add the movable holiday, click **Add Easter** in the creation dialog: it fills the day with `$easter$` and a comment, which you can change. This way you do not have to calculate the date every year. The button is disabled if an `$easter$` holiday already exists.
+
+## Editing a holiday
+
+The pencil in the row opens the **Update Holiday** dialog. Here the **Day** field can be typed, using the format in the table above, and so can the **Comment**. Save with **Update**.
+
+## Deleting holidays
+
+- The trash can in a row deletes that holiday after asking for confirmation.
+- To delete several, tick the checkboxes and click **Delete selected…**.
+
+::: danger
+Deleting a holiday cannot be undone.
 :::
 
-To edit a holiday, we just have to click on the pencil icon that appears on the list and modify the values that we want to change.
-
-<p align="center"><img src="/img/krill2/pbx/0503.png" width="500"></p>
+::: tip
+Each PBX keeps its own selection in the **Holidays** field. A newly created PBX starts with all the holidays defined at that moment.
+:::

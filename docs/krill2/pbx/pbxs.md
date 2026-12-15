@@ -1,6 +1,6 @@
 ---
 title: PBX | PBXs
-description: PBX management.
+description: List, creation, editing, items and diagram of customers' PBXs.
 lang: en-US
 prev: /krill2/pbx/
 next: /krill2/pbx/cdrs
@@ -8,200 +8,206 @@ tags:
 - krill2
 - module
 - pbx
+- ddis
+- groups
+- queues
+- receptionists
+- schedules
+- realm
 ---
 # PBX | PBXs
 
-In the PBXs view a list of the virtual PBXs grouped by Realm (a network can have one or more Realms) and there we can make massive changes selecting more than one at a time.
+A **PBX** is a customer's virtual PBX. This screen lists the PBXs, lets you create a new one for a customer and opens its edit page and its diagram.
 
-![PBX Dashboard](/img/krill2/pbx/0101.png)
+## The PBXs list
 
-## Creating a new PBX
+![PBXs list](/img/krill2/pbx/vue3/pbxs.png)
 
-In this screen we can also create a new PBX clicking on the button that appears at the top of the page.
+Each row is a PBX. The columns are:
 
-The first thing we need to do is to select the customer to whom the PBX is linked.
+| Column | What it shows |
+| --- | --- |
+| **Actions** | The pencil opens the edit page, the diagram icon opens the [PBX diagram](#pbx-diagram) and the trash can deletes it. |
+| **ID** | PBX identifier. |
+| **Realm** | The customer's realm. Clicking it filters the list by that realm. |
+| **Customer** | The customer the PBX belongs to. Clicking the name opens the edit page. |
+| **DDIs** | How many DDIs it has. Clicking it opens the page on the **DDIs** tab. |
+| **Items** | One counter per kind of item: POTS lines used as extensions, those same lines with voicemail, **Groups**, **Queues** and **Receptionists**. Clicking one opens the page on its tab. Kinds with no items are not shown. |
+| **Default Context** | The PBX's call context. |
+| **Language for voice-overs** | The language of the voice-overs, with its code, for example *Spanish (es)*. |
+| **Out DDI** | The DDI used for outgoing calls. |
+| **Ring time** | The seconds each extension rings. |
 
-<p align="center"><img src="/img/krill2/pbx/0102.png" width="500"></p>
+The **Realm** selector in the header filters the list by realm, and the refresh button in the header reloads the data. The rest of the list behaviour (columns, order, filters in the URL) is described in the [module introduction](/krill2/pbx/index.html#how-lists-work).
 
-There can be two different scenarios:
+## Creating a PBX
 
-1. The customer already has a PBX configured and we can only edit it.
-    <p align="center"><img src="/img/krill2/pbx/0103.png" width="500"></p>   
-2. The customer doesn't have any PBX and the button to create a new PBX is available.
-    <p align="center"><img src="/img/krill2/pbx/0104.png" width="500"></p>
+Each customer has their own PBX. Creation always starts from a customer:
 
-::: tip
-If the customer selected doesn't have any POTses associated for the extensions, we have to previously create them from the ISP / Customer module, [CPEs creation](/krill2/isp-customer/cpes.html#creacion-de-cpes), in the tab [POTSes tab](/krill2/isp-customer/cpes.html#pestana-potses), by filling in the following blanks:
+1. Click **Add new PBX…** in the header.
+2. Choose the **Realm** and search for the **Customer** in the dropdown (the search runs when you type 3 or more characters).
+3. Depending on the customer, the dialog offers one of these options:
+    - If they **have no PBX**, the **Add new PBX** button appears. Clicking it creates the PBX and opens its edit page.
+    - If they **already have a PBX**, a **PBX** selector appears with the customer's PBXs and the **Edit PBX** button, which opens the page of the selected one.
 
-- **CLI**: CPE's identificator in the PBX.
-- **SIP Username**: registering sip user (only if it is necessary).
-- **SIP Password**: sip password (only if it is necessary).
-- **PBX Ext**: we have to select it so we can use it as a PBX's extension.
-- **Voicemail**: in the CPEs in which we check the voicemail box we will have the option to allow the users to receive, save and manage voice messages received from that extension, normally when it is not available.
+The new PBX is created with initial values: the language *Spanish (es)*, the first available context, all the holidays defined in [Holidays](/krill2/pbx/holidays.html) and a comment `PBX of <customer>`. All of it can be changed afterwards on the PBX page.
 
-![ISP CPE POTSes](/img/krill2/isp-customer/0204.png)
-
+::: tip Extensions
+A PBX's extensions are the customer's POTS lines marked as **PBX Ext** in their CPE. If the dropdown is empty when choosing extensions for a DDI, group or queue, the message tells you to mark the customer's POTS lines as PBX Ext (with a CLI of up to 8 digits) in their [CPE](/krill2/isp-customer/cpes.html#the-cpe-s-pots-lines).
 :::
 
-Once the new PBX is created or we have found the customer PBX, we can continue with its edition.
+## Deleting PBXs
 
-## PBX's edition
+- The trash can in a row deletes that PBX, after asking for confirmation (*Delete the PBX of …?*).
+- To delete several, tick the checkboxes and click **Delete selected…**.
 
-In the PBX's edition page we can find different blanks grouped by sections.
+::: danger
+Deleting a PBX cannot be undone.
+:::
 
-![PBX Edition](/img/krill2/pbx/0407.png)
+When done, a notice says how many PBXs were deleted and, if any failed, how many and why.
+
+## The PBX page
+
+![PBX page](/img/krill2/pbx/vue3/pbx-detalle.png)
+
+The header shows **PBX edition: #n** and the customer's name. Its buttons are:
+
+- The refresh button, which reloads the PBX from the server.
+- The button with the customer's name, which opens their page in ISP.
+- **PBX Scheme #n**, which opens the [diagram](#pbx-diagram).
+- **Update PBX**, which saves the changes to the general configuration and returns to the screen the page was opened from.
+- **Delete PBX**, which deletes the PBX after asking for confirmation.
+
+The page has two tabs: **Basic Data** and **History**. If there are unsaved changes, the application asks before leaving the page.
+
+::: warning Two ways of saving
+The fields in the **Main configuration**, **Incoming** and **Outgoing** sections are saved with **Update PBX**. The **Items** (DDIs, groups, queues, receptionists and schedules) are saved separately: each one with the button of its own dialog, and they apply immediately, without waiting for **Update PBX**.
+:::
 
 ### Main configuration
 
-PBX's main configuration
+| Field | What it is for |
+| --- | --- |
+| **Ring Time** | Seconds each extension rings, from 1 to 90. |
+| **Schedule** | The schedule the PBX follows, chosen among the schedules defined in the **Schedules** tab. The `----` option leaves the PBX without a schedule. |
+| **Language** | Language of the PBX's voice-overs. You can choose Spanish, English, French, Catalan, German, Italian and Portuguese. |
+| **Contexts** | The PBX's call context, from the [contexts](/krill2/pbx/contexts.html) list. |
+| **Comment** | Free text. |
+| **Holidays** | The holidays that apply to this PBX, as tags. You can pick them from the [Holidays](/krill2/pbx/holidays.html) list, remove them with the cross on each tag or add them with the two calendar buttons: one for a **day** and one for a **date range**. |
 
-- **Ring time**: indicates the number of seconds each extension associated to the incoming ddi will ring.
-- **Schedule**: we can select the time we want the pbx to follow, it can be the default one or one we configure it according to the customer needs.
-- **Language**: from here we can decide the language for the PBX's recorded messages.
-- **Contexts**: here we have the option to select the destinations that are allowed for the pbx, such as national calls, all allowed or something more restrictive like only mobile destinations.
-- **Coments**:  here we can add any note that can be useful to identify, for example, the customer.
-- **Holidays**: from here we can select a predefined day or create a new one in which the pbx is hoing to behave as a holiday.
+Holidays are stored as `day/month` (for example `25/12`), as a range (`1/8-15/8`) or as `$easter$` for the movable Easter holiday. If a day added by hand is not valid, the form warns with *Invalid date. Format: DD/MM*.
 
 ### Incoming
 
-Options that determinate the PBX's behaviour when it receives an incoming call.
+Defines where a call entering the PBX goes depending on when it arrives:
 
-<p align="center"><img src="/img/krill2/pbx/0420.png" width="600"></p>
+| Field | When it applies |
+| --- | --- |
+| **Fix** | Fixed destination. |
+| **Within the schedule** | Calls arriving within the PBX's schedule. |
+| **Outside the schedule** | Calls arriving outside the schedule. |
+| **Holidays** | Calls arriving on one of the PBX's holidays. |
 
-- **FIX**: If we fill in this blank, it will prevail over any created time frame and the call will always get to the PBX 24/7.
-- **Within the schedule**: Whatever we put here will happen in the time frame, for example, the "Welcome" reception previously created.
-- **Holidays**: Here we select what we want the pbx to do when it is working in the holidays time frame.
-- **Outside the schedule**: Here we select the actions we want the PBX to do when we are not in the PBX's main time frame.
+The four fields are **destination** selectors. A destination can be **None** (no destination: the call is hung up) or an element of the PBX, shown with its icon, its colour and a `type:description` label: `pots` for an extension, `vm` for a voicemail, `grp` for a group, `que` for a queue and `rec` for a receptionist (for example `rec:Menu principal`). The same destination selectors appear in DDIs, groups, queues and receptionists.
 
 ### Outgoing
 
-In the Outgoing option we can assign the number we want to show outside the PBX by default.
+- **Outbound DDI**: the PBX DDI used for outgoing calls. You can only choose DDIs that already exist in the **DDIs** tab.
 
-<p align="center"><img src="/img/krill2/pbx/0411.png" width="600"></p>
+### Items
 
-### DDIs
+Items are organised in five tabs. They all work the same way:
 
-The DDIs allow to assign a fixed number to an extension or a group of extensions.
+- The **Add new …** button in the top right corner (or the big button, if the tab is empty) opens the creation dialog.
+- Each item is a card. Clicking the card or its pencil opens the edit dialog, and its trash can deletes it.
 
-![PBX DDIs](/img/krill2/pbx/0408.png)
+::: warning Immediate deletion
+The trash can on item cards deletes the item right away, without asking for confirmation.
+:::
 
-The phone numbers needed in the PBX are added and the extensions associated are marked so they ring in each case.
+#### DDIs
 
-<p align="center"><img src="/img/krill2/pbx/0409.png" width="500"></p>
+A DDI is an incoming number of the PBX. The card shows the number, its **Extensions** and the destination of **Incoming** calls.
 
-Once the DDIs are created an outgoing phone number can be associated to the extensions so every DDI is presented outside the PBX.
+| Field | What it is for |
+| --- | --- |
+| **DDI** | The number. It is mandatory: nine digits starting with 6, 7, 8 or 9, with an optional two-digit international prefix (for example `+34` or `0034`). |
+| **Extensions** | The extensions that ring when this DDI is called. |
+| **Incoming** | The destination of the call. |
 
-<p align="center"><img src="/img/krill2/pbx/0410.png" width="600"></p>
+To create one, click **Add new DDI**, fill in the fields and confirm with the same button. To modify it, use **Update DDI**.
 
-### Groups
+#### Groups
 
-Here the group extensions can be configured with concrete features for each of them.
+A group gathers extensions that ring at the same time.
 
-![PBX Groups](/img/krill2/pbx/0424.png)
+| Field | What it is for |
+| --- | --- |
+| **Name** | Mandatory, at least 3 characters. |
+| **CLI** | The group's internal number: 1 to 6 digits, not starting with 0. It cannot be the same as another group's or queue's in the PBX. |
+| **Extensions** | The extensions that make up the group. |
+| **Fail** | Destination for the failure case (shown as **Error** in the diagram). |
+| **Out of Schedule** | Destination for calls outside the schedule. |
+| **Schedule** | The group's schedule, from the PBX's list of schedules. |
+| **Holidays** | Group switch. |
+| **Playback monitor** | Group switch. |
 
-When we click on add a group a new form will be opened.
+The dialog buttons are **Add new Group** and **Update Group**.
 
-<p align="center"><img src="/img/krill2/pbx/0423.png" width="500"></p>
+#### Queues
 
-The following fields must be filled in:
+A queue answers calls with several extensions and keeps the caller waiting. It shares with groups the fields **Name**, **CLI**, **Extensions**, **Fail**, **Out of Schedule**, **Schedule**, **Holidays** and **Playback monitor**, with the same rules. The dialog is split into two collapsible panels:
 
-- **CLI**: here the number used to identify the group is entered (the extension the grouo will have).
-- **Name**: name of the group.
-- **Extensions**: here the extension (or extensions) that belongs to the group are included, they will ting when the group's cli is called.
-- **Fail**: In case of a failure in receiving the call, where do you want it to be redirected.
-- **Out of Schedule**: Where the call will go outside the selected schedule.
-- **Schedule**: Time frame in which the group of extensions will be available.
-- **Holiday**: Determinates if the group will pick up calls on holiday days.
+- **General**: the fields above.
+- **Options**: **Wrap uptime** (0 to 60 s), **Max users** (1 to 50), **User timeout** (from 10 s to 20 min), **Agent timeout** (1 to 60), **Record**, **Announce**, **Announce frequency** and **Periodic announce frequency** (0 to 60 s). **Announce** is chosen from a list of departments, such as *Billing*, *Customer service*, *Finance* or *Human resources*.
 
-### Queues
+The buttons are **Add new Queue** and **Update Queue**.
 
-They are similar to the groups, but allows to make a queue with the incoming calls and distibute them among the extensions that are free. 
+#### Receptionists
 
-![PBX Groups](/img/krill2/pbx/0427.png)
+A receptionist is a voice menu. The card shows its **Definition**: the numbered list of options and the destination of each one.
 
-The creation of a queue is done in the same way as groups, but there are more options available, grouped into `General`, `Options` y `Announce`.
+| Field | What it is for |
+| --- | --- |
+| **Name** | Mandatory, at least 3 characters. |
+| **Record** | Mandatory. A number from 0 to 99 is chosen. |
+| **Schedule** | The receptionist's schedule. |
+| **Fail** and **Out of Schedule** | Destinations for those cases. |
+| **Skip repeat record** | Receptionist switch. |
 
-#### General
+The menu's **Options** can only be added once the receptionist exists:
 
-The fields available are the same that for the groups:
+1. Create the receptionist with **Add new Receptionist**. After saving, reopen it with the pencil.
+2. In the **Options** section, fill in the **Name**, the key (**Dial**, from 0 to 19) and the destination (**Jump**) of the new option and click **Add additional option**.
+3. Existing options are modified in their row and saved with the check mark; the trash can in the row deletes them.
+4. Changes to the general fields are saved with **Update Receptionist**.
 
-<p align="center"><img src="/img/krill2/pbx/0428.png" width="500"></p>
+#### Schedules
 
-- **CLI**: here the number used to identify the group is entered (the extension the grouo will have).
-- **Name**: name of the group.
-- **Extensions**: here the extension (or extensions) that belongs to the group are included, they will ting when the group's cli is called.
-- **Fail**: En caso de que se produzca un fallo en la recepción de la llamada, dónde se quiere que se desvíe ésta.
-- **Out of Schedule**: Where the call will go outside the selected schedule.
-- **Schedule**: Time frame in which the group of extensions will be available.
-- **Holiday**: Determinates if the group will pick up calls on holiday days.
+A schedule defines when the PBX is considered to be within the schedule. Each schedule has a name and one or more slots.
 
-#### Options
+1. Click **Add new Schedule**, type the **Name** (at least 3 characters) and confirm with **Add new Schedule**. The dialog stays open on the newly created schedule.
+2. Under **Schedule definition**, click **Add additional option** to add a slot.
+3. For each slot, set:
+    - the **active** checkbox in the first column;
+    - **Week day from** and **Week day to**, from Monday to Sunday;
+    - the morning range (**Morn. from** and **Morn. to**), mandatory;
+    - the evening range (**Ev. from** and **Ev. to**), optional. The "to" fields are enabled once the matching "from" field is set.
+4. The trash can on the slot removes it. Save with **Update Schedule**.
 
-<p align="center"><img src="/img/krill2/pbx/0429.png" width="500"></p>
+The schedule card summarises the active slots, for example `mon-fri: 09:00-14:00 / 16:00-19:00`. To save, an existing schedule needs at least one slot and every slot must have its days and morning range complete.
 
-The following fields can be modified:
+### History
 
-- **Wrap uptime**: pause time between calls for the same extension (agent) in the queue.
-- **Max users**: user limit allowed in the queue.
-- **User timeout**: maximum time until the called is considered failed.
-- **Agent timeout**: hop time between the different extensions (agents) in the queue.
+The **History** tab lists the API requests made on this PBX: date, user, address, host, method, path, view, status code and response time. Expanding a row shows the query parameters, the data sent, the response and the errors. The date selector in the header narrows the period.
 
-#### Announce
+## PBX diagram
 
-The available options are:
+![PBX diagram](/img/krill2/pbx/vue3/pbx-grafo.png)
 
-<p align="center"><img src="/img/krill2/pbx/0430.png" width="500"></p>
+The **diagram** is a drawing of the PBX with its DDIs, receptionists, groups, queues, voicemails and extensions, and the links between them: from each DDI to its destination, and from each element to its **Error** and **Out of Schedule** destinations. It opens from the diagram icon in the list or with the **PBX Scheme** button on the PBX page.
 
-- **Announce**: kind of report of the hold situations.
-- **Announce frequency**: frequency for the situation's report.
-- **Record**: prerecorded message or music to play during hold.
-- **Periodic announce frequency**: frequency of the recorded message.
-
-### Recepcionists
-
-The recepcionist are prerecorded messages that are played on some conditions, for example, in a time frame. They are usually used to welcome the incoming call and allow to announce the options available to dial so the PBX forwards the call to one extension or another.
-
-![PBX Recepcionists](/img/krill2/pbx/0416.png)
-
-When a new recepcionist is created, we must fill in the following fields:
-
-<p align="center"><img src="/img/krill2/pbx/0425.png" width="500"></p>
-
-- **Name**: Name that identifies it.
-- **Record**: Position of the record that is going to be played.
-- **Schedule**: Time frame in which the recepcionist is going to be played.
-- **Holidays**: Determinates if the recepcionist will pick up calls on holiday days.
-- **Fail**: In the case that the receptions of the call fails, where we want it to be forawarded to.
-- **Out of Schedule**: Where the call will be forwarded out of the selected time frame.
-
-When we display the other options, we can specify the number that will identify each of the forwarding rules:
-
-<p align="center"><img src="/img/krill2/pbx/0426.png" width="500"></p>
-
-As many dialing numbers as needed can be registered, for each of them we can specify:
-
-- **Name**: Name that identifies the dialing number.
-- **Dial**: Dialing number.
-- **Jump**: Hop group for the forward, they can be: other recepcionists, groups, queues or even DDIs.
-
-### Schedules
-
-In this section the call reception time frames can be created and modified.
-
-![PBX Recepcionists](/img/krill2/pbx/0412.png)
-
-If, for example, we want to create a special schedule for the holidays, we click on the add new schedule button:
-
-<p align="center"><img src="/img/krill2/pbx/0413.png" width="500"></p>
-
-Once we have specified Una vez especificado el nombre identificativo que se le quiera dar, pulsamos sobre añadir para terminar de editar los elementos que compondrán el horario:
-
-<p align="center"><img src="/img/krill2/pbx/0414.png" width="500"></p>
-
-- **Active**: Determinates if the time frame is active or nor.
-- **Week day from**: From which day of the week the time frame starts.
-- **Week day to**: At what time the time frames ends (it can be on the same day it starts).
-- **Morn. from**: Time it starts in the morning.
-- **Morn. to**: Time it ends in the morning.
-- **Ev. from**: Time it starts in the evening.
-- **Ev. to**: Time it ends in the evening.
+- The six buttons on the right of the header show or hide each kind of node: **DDIs**, **Receptionists**, **Groups**, **Queues**, **Voicemails** and **Extensions**.
+- The header shows the **Customer** and the **Edit PBX** button goes back to the PBX page.
+- The refresh button reloads the diagram.
