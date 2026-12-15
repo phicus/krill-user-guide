@@ -131,5 +131,5 @@ It shows a table with the ticket events and, beside it, the **Events history** a
 | **Cancelled** | `Cancelled` | Finished state; red. |
 
 ::: tip Exact meaning
-As with services, the detail of each state depends on the owner's process. The state is shown as returned by the system in lists, board and detail pages, and as a label on the dashboard.
+As with services, the detail of each state depends on the owner's process. The state is shown as returned by the system in lists, board and detail pages, and translated on the dashboard.
 :::

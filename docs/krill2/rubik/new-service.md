@@ -8,6 +8,7 @@ tags:
 - krill2
 - module
 - rubik
+- mutualization
 - mutualized
 - bitstream
 - services

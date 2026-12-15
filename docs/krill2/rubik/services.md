@@ -8,6 +8,7 @@ tags:
 - krill2
 - module
 - rubik
+- mutualization
 - mutualized
 - bitstream
 - services
@@ -175,7 +176,7 @@ These tabs only appear if there is data to show:
 
 ## Service states
 
-The service states are the following. In lists, the board and detail pages the state is shown as returned by the system (for example `InProgress`); on the dashboard it is shown as a label.
+The service states are the following. In lists, the board and detail pages the state is shown as returned by the system (in English, for example `InProgress`); on the dashboard it is translated.
 
 | State (dashboard) | Value in lists and detail pages | Notes |
 | --- | --- | --- |

@@ -20,6 +20,10 @@ tags:
 
 ![Radius overview](/img/krill2/radius/vue3/dashboard.png)
 
+::: tip Screenshots
+The screenshots in this guide were taken with the English interface and test data. The labels are the ones quoted in the text.
+:::
+
 ## Basic concepts
 
 | Concept | What it is |
