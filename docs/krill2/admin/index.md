@@ -29,7 +29,7 @@ The application only shows the operations the backend tags as `admin` in its Ope
 
 ![Schemas home](/img/krill2/admin/vue3/home.png)
 
-The **Schemas · Admin** screen summarises what the API offers and gives direct access to each resource.
+The **Schemas · Admin** screen summarizes what the API offers and gives direct access to each resource.
 
 - **Counters at the top**: **Resources**, **Admin operations** and **Last updated** (the time the schema was loaded).
 - **Shortcuts**: one card per operation, grouped by tag (in the screenshot, *Admin*, *Dcim*, *Gis*, *Iplease*...). Each card carries a badge with the operation type (**GET** for lists, **POST** for create, **DELETE** for delete) and opens its screen when clicked.
