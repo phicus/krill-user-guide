@@ -25,7 +25,7 @@ This screen lists Plankton's GPON services and lets you open each one's history 
 | **F/S/P · ONU** | Physical position: frame, slot and port of the OLT, and ONU number. |
 | **Template** | The service's provisioning template. |
 | **Remote ID** | Remote identifier. Hidden by default. |
-| **State** | Service state, colour-coded. |
+| **State** | Service state, color-coded. |
 | **Created** | Creation date. Hidden by default. |
 | **Updated** | How long ago it was last updated. |
 
@@ -95,7 +95,7 @@ The ONU password, if the test returns it, is hidden. To see it, click **Show ONU
 | Test | What it does |
 | --- | --- |
 | **ONU state and optical power** | ONU state and the optical power levels at the OLT and at the ONU. |
-| **PON and ONU state** | PON and ONU state, the last state change and the fibre length. |
+| **PON and ONU state** | PON and ONU state, the last state change and the fiber length. |
 | **Last ONU registration and drop** | When the ONU last registered and last went down, and why. |
 | **PON state and errors** | PON state and its errors over the last 15 minutes and the last day. |
 | **Provisioning data** | OLT, model, software version, position and VLAN. |
