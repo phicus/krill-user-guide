@@ -1,6 +1,6 @@
 ---
 title: ISP Customer | Customers
-description: Customer's list and management.
+description: Customers' list, creation and editing.
 lang: en-US
 prev: /krill2/isp-customer/
 next: /krill2/isp-customer/cpes
@@ -8,29 +8,68 @@ tags:
 - krill2
 - module
 - isp
-- customer
+- customers
 - realm
 ---
 # ISP Customer | Customers
 
-From the main Customer's view the customers list is displayed grouped by Realm (the network can have one or more realms), there we can make massive changes selecting more than one customer at a time.
+A **customer** is the person or entity CPEs hang from. To create a CPE, the customer it belongs to must exist first.
 
-![ISP Customer Dashboard](/img/krill2/isp-customer/0102.png)
+## The customers list
 
-The customer is the person or entity that will use the CPE. To register a CPE must exist a customer to associate it. They are tipically the ISP customers.
+![Customers list](/img/krill2/isp-customer/vue3/customers.png)
 
-![ISP Customer Edition](/img/krill2/isp-customer/0103.png)
+Each row is a customer. The default columns are actions, ID, realm, name, external ID, address, locality and comment. The column selector adds surname, city, number of CPEs and the creation and update dates.
 
-The blanks available to register a new customer are:
+Clicking the name opens the customer's page.
 
-- **Name**: customer's name.
-- **Surname**: customer's surname.
-- **External ID**: external customer's identification number, such as DNI/NIE or CRM's ID.
-- **Address**: customer's address (not necessarily the same where the CPE will be installed).
-- **City**: here the locations and neighborhoods that we have defined will appear (it's only select the right one).
-- **Country**: customer's country.
-- **Comment**: something that helps us if we need to contact the customer such as a phone number.
+The list header offers:
 
-From an existing customer we can access its CPEs by clicking the CPEs tab.
+- **Add new**: opens the creation form.
+- **Export to CSV**: downloads the list's result.
+- **Delete selected**: appears when one or more rows are ticked.
 
-![ISP Customer CPEs](/img/krill2/isp-customer/0104.png)
+Search is free text.
+
+::: danger Deleting a customer
+Deleting a customer also deletes **all of their CPEs and POTS lines**. The confirmation reminds you of it and the action cannot be undone.
+:::
+
+## Creating a customer
+
+1. Click **Add new** in the list header.
+2. Choose the **Realm** the customer belongs to. It is required.
+3. Fill in the **Name**, also required, and any other data you have.
+4. Click **Create new**.
+
+![Create a customer](/img/krill2/isp-customer/vue3/customer-nuevo.png)
+
+| Field | What to enter |
+| --- | --- |
+| **Name** and **Surname** | The customer's name. Only the name is required. |
+| **External ID** | The customer's identifier in another system, such as the national ID or the CRM/ERP ID. |
+| **Country**, **City**, **Locality** and **Postal Code** | The customer's location. City and locality are picked from the ones defined. |
+| **Address** | The customer's address, not the address of their CPEs. |
+| **Latitude** and **Longitude** | The customer's coordinates. |
+| **Comment** | Anything useful to contact the customer, such as a phone number. |
+
+While you type the address, the **Customer Address** section looks for matches and shows a map with a list of proposed **Addresses**:
+
+- If the customer has no coordinates yet, the first proposal is chosen automatically.
+- Clicking another proposal, or clicking directly on the map, moves the position and fills in **Latitude** and **Longitude**.
+- If nothing matches, the panel shows "No match found for the address entered".
+
+::: tip
+If you leave the page with unsaved changes, the application warns you first.
+:::
+
+## The customer page
+
+![Customer page](/img/krill2/isp-customer/vue3/customer-detalle.png)
+
+The page has two tabs:
+
+- **Personal Data**: the creation fields, the map and the proposed addresses. **Update** saves the changes.
+- **CPEs**: the customer's devices. From here you can **delete selected** or **set lat/long selected** on several CPEs at once. Clicking a CPE opens its page.
+
+The three-dot menu in the page header lets you delete the customer.

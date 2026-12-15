@@ -1,6 +1,6 @@
 ---
 title: ISP Customer
-description: Customers and CPEs management.
+description: Management of customers, CPEs, phone lines and profiles.
 lang: en-US
 prev: null
 next: /krill2/isp-customer/customers
@@ -14,9 +14,24 @@ tags:
 ---
 # ISP Customer
 
-It is used to register, modify or delete customers and customers' devices in the network. It is also called administrative module and before that Kiwi. It has in the same page all the technologies that Krill provision and monitor together. 
+**ISP** (shown as **Clientes** in the Spanish interface) is the application where the operator's customers and the equipment they have at home are created, modified and removed. It brings together the technologies Krill provisions and monitors: GPON, WiMAX, DOCSIS and G.HN. It is also known as the administrative module and, formerly, as Kiwi.
 
-![ISP Customer Dashboard](/img/krill2/isp-customer/0001.png)
+![ISP overview](/img/krill2/isp-customer/vue3/dashboard.png)
+
+## Basic concepts
+
+| Concept | What it is |
+| --- | --- |
+| **Customer** | The person or entity receiving the service. A customer can have several CPEs. |
+| **CPE** | The device installed at the customer's home: an ONT on GPON, an antenna or router on WiMAX, a cable modem on DOCSIS or a router on G.HN. A CPE belongs to a single customer. |
+| **POTS** | A phone line of a CPE. It is configured inside the CPE's page. |
+| **CPE profile** | An access plan: the download and upload speed of a technology. |
+| **Context** | A set of call rules that decides which destinations a POTS line can call. |
+| **Realm** | The domain each customer belongs to. Almost every screen works on a realm. |
+
+::: tip Realms
+Every list header has a **Realm** selector. **All Realms** shows all the data; choosing one limits the list to that realm. When creating a customer you must say which realm it belongs to.
+:::
 
 Its menu contains the following elements:
 
@@ -26,9 +41,15 @@ Its menu contains the following elements:
 - [CPE Profiles](/krill2/isp-customer/cpe-profiles.html): It is used for the different fares that can be applied to the CPEs depending on the technology; the same bap is used for GPON, WiMAX, Docsis y G.HN speeds.
 - [Contexts](/krill2/isp-customer/contexts.html): It is used for the call context the PBX is going to use to decide whether to enable the call to a particular number or not.
 
-::: tip CUSTOMERS – CPEs bond
+The home screen (**Home**) shows a shortcut to each of these sections (**Menu Shortcuts**).
 
-The CPE is what we call **subscriber's terminal** that allows the connectivity in the customer's house (they can be the WiMAX antennas, the GPON ONTs and the DOCSIS' CMs).
+## How lists work
 
-A  customer can have more than one CPE but a CPE can't belong to more than one customer at a time.
-:::
+All ISP lists behave the same way:
+
+- **Search.** The top bar filters the list. In Customers it is free text; in CPEs it accepts `key:value` filters (see [CPEs](/krill2/isp-customer/cpes.html#searching-cpes)).
+- **Filters in the URL.** Search, page, page size and sort order are kept in the page address. Copying it shares the same result with a colleague.
+- **Columns.** The column selector (the columns icon at the corner of the table) shows or hides columns. The choice is remembered for each user.
+- **Multiple selection.** The checkboxes in the first column select rows so you can apply actions in bulk.
+- **Export to CSV.** **Export to CSV** downloads what the list shows. Stay on the page while the export runs.
+- **Deletions.** They always ask for confirmation, warn about what will be deleted with them and cannot be undone.

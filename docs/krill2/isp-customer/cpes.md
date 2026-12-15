@@ -1,6 +1,6 @@
 ---
 title: ISP Customer | CPEs
-description: CPEs' list and management.
+description: CPEs' list, creation, editing and search.
 lang: en-US
 prev: /krill2/isp-customer/customers
 next: /krill2/isp-customer/potses
@@ -13,125 +13,153 @@ tags:
 ---
 # ISP Customer | CPEs
 
-From the main view a list of CPEs grouped by Realm (the network can have one or more Realms) is shown, there we can do massive changes selecting more than one CPE at a time.
-
-![ISP CPEs Dashboard](/img/krill2/isp-customer/0201.png)
-
-The CPE is the device that is installed in the customer's house to provide the services.
-
-::: tip
-Depending on the technology the CPE can have different names:
+The **CPE** is the device installed at the customer's home to provide the service. Depending on the technology it has a different name:
 
 - **GPON**: ONT
-- **WiMAX**: Antenna/Router
-- **DOCSIS**: Cable Modem
-- **G.HN**: Router
+- **WiMAX**: antenna or router
+- **DOCSIS**: cable modem
+- **G.HN**: router
+
+## The CPEs list
+
+![CPEs list](/img/krill2/isp-customer/vue3/cpes.png)
+
+Each row is a CPE. Many columns are available: name, model, serial number, MAC, customer, customer address, status, profiles (speed, line, TV, address and VoIP), fixed IP, bridge, POTS, topology, notes and creation and update dates. The column selector, at the right end of the table header, chooses which to show and the choice is remembered.
+
+- Clicking the **CPE name** opens its page. The pencil in the **Actions** column does the same and the bin deletes it.
+- The **Status** column shows with icons whether the CPE is active, has Internet access, registers its VoIP lines on an external server, is a probe and has notifications enabled. Clicking one changes it, after asking for confirmation.
+- **Export to CSV** downloads the list's result.
+
+### Searching CPEs
+
+The search field in the top bar accepts free text and `key:value` filters. When you start typing a key, it suggests its values.
+
+| Filter | What it looks for | Example |
+| --- | --- | --- |
+| `cpename` | Full CPE name | `cpename:vld0001` |
+| `mac` | Full MAC | `mac:02:00:00:00:00:01` |
+| `sn` | Full serial number | `sn:0123456789AB` |
+| `external_id` | External ID | `external_id:ERP-VLD-000001` |
+| `customer` | Numeric customer identifier | `customer:42` |
+
+::: warning Exact match
+Searches by `cpename`, `mac` and `sn` are exact: type the full value and confirm with **Enter**. The `customer` filter only accepts the customer's number, not their name.
 :::
 
-## CPEs' creation
+If you type something shaped like a MAC, the field suggests the `mac` filter automatically.
 
-To create a CPE we are going to click the button on the bar at the top of the page and then fill in the blanks that are necessary depending on the technology::
+The filters icon next to the field opens a box with one field per filter (CPE, MAC, serial number, external ID and customer) and the **Reset filters** and **Search** buttons.
 
-<p align="center"><img src="/img/krill2/isp-customer/0205.png" width="500"></p>
+![CPE filters box](/img/krill2/isp-customer/vue3/cpes-filtros.png)
 
-Once we have done that, we are going to click on the 'Add new CPE' button and it will redirect us to the CPEs' edition page.
+## Creating a CPE
 
-## CPES edition
+There are two ways from the **Add new CPE** button.
 
-The CPE edition page shows different tabs in which the different information needed for provision a monitor is grouped.
+### Quick creation
 
-### Basic Data Tab
+The arrow next to the button opens the **Quick creation** menu, a box with just the essentials:
 
-![ISP CPE Basic Data](/img/krill2/isp-customer/0202.png)
+1. **Customer**: the customer the device belongs to.
+2. **Technology** and **CPE Models**.
+3. **Serial number** for GPON models (12 or 16 characters, letters and digits only) or **MAC** for the rest (12 or 17 characters, hexadecimal with optional `:`).
+4. **Address profile**.
+5. Click **Add new CPE**.
 
-Depending on the technology, some blanks will have to be completed and some others not. In the following lines we are going to show them in detail.
+The remaining fields are completed afterwards in the CPE's page.
 
-#### Blanks that all technologies have.
+### Full form
 
-**Basic Data**
+**Add new CPE** opens the empty page:
 
-- **Technology**: Device's technology
-- **CPE Model**: Model (group by manufacturer)
-- **Expiration date**: The date when Krill is going to automatically disable the CPE's internet access.
+![Create a CPE](/img/krill2/isp-customer/vue3/cpe-nuevo.png)
 
-**Settings**
+1. Choose the **Realm** and search the **Customer** in the dropdown. If they do not exist yet, **New customer** creates them without leaving the form.
+2. Choose the **Technology** and the **Model**.
+3. Fill in the device identifier (serial number or MAC, depending on the model) and the profiles.
+4. Click **Create**.
 
-- **Active**: when is checked we are going to have the CPE registered in the service.
-- **Access to internet**: when is checked the device will get an IP with access to the internet.
-- **Must register VoIP lines in external Server**: when is checked the phone will register in an external server, different to Krill's server.
-- **Is a probe**: Tag to mark the device as a probe.
-- **Enable notifications**: when is checked Krill will notify us in the chat of any event involving this CPE.
+The customer and the model are required. After creating, the CPE's edit page opens.
 
-**Profiles e IP**
+## The CPE page
 
-- **Address Profile**: Specifies the profile Krill is going to use to give an IP to the device.
-  * Public: Krill will give an IP from the public IP addresses.
-  * NAT: Krill will give an IP from the NAT IP addresses.
-  * Fixed: Krill will save the fixed IP for the CPE and will not give it through DHCP.
-- **IP Fixed**: Fiexed IP that is going to be saved for the CPE.
-- **IP Fixed LAN**: IP and size of the subnetwork that has to be configured in the device's LAN configuration.
-- **Metro VLAN**: ID of the VLAN that is going to be used if it is Metro ethernet.
+![CPE page](/img/krill2/isp-customer/vue3/cpe-detalle.png)
 
-#### GPON technology
+The header shows the CPE name, the customer (a button that opens their page) and the **Monitor** button, which opens the CPE in Monitoring, and **Update**, which saves the changes. The **History** tab collects the changes made to the CPE.
 
-To register a new optical fiber terminal in our network the information we must fill in depends on the ONT's manufacturer, it is different in every case.
+The **Basic Data** tab is organised in sections:
 
-- **Sn**: if it is Huawei, ZTEm FH we are going to use the GPON-SerialNumber for the sincronization with the OLT terminal.
-- **Dsn**: in the case of ZTE we are going to use the SN with the acronym ZTE in this blank to link the ONT with the TR069.
-- **Model**: we can choose from the list that is displayed and contains all the ONU's models that are used in the network.
-- **Speed Profile**: we choose the fare that we have previously defined in the OLT as well as in Kiwi.
-- **Line Profile**: VLANs' map that is going to be used in the ONT's provision.
-- **TV**: this activates or deactivates the TV in the CPE's service.
-- **Topology**: Blank to fill in with the syntax used to identify the fibers.
+### Basic Data
 
-#### WiMAX technology
+| Field | What it is for |
+| --- | --- |
+| **Technology** and **CPE Models** | Device technology and model, grouped by manufacturer. |
+| **Serial Number** | GPON: the device serial (GPON-SerialNumber). It synchronises the terminal with the OLT. |
+| **DSN** | On ZTE, the serial number prefixed with `ZTE`, which links the ONT to TR-069. |
+| **MAC**, **MTA/ATA MAC** and **Wan MAC** | Device addresses. For WiMAX, DOCSIS and G.HN the MAC identifies the CPE and lets it get an IP. |
+| **Remote ID** | The CPE's remote identifier. Up to 30 characters. |
+| **Bridge** | Puts the device in bridge mode. |
+| **No reprovision** | Prevents Krill from provisioning the device again. |
+| **No reconfig** | Disables configuration changes via TR-069. |
+| **Expiration date** | The date on which Krill will automatically cut the CPE's Internet access. |
 
-We are going to need the following information o fthe antenna:
+### Profiles
 
-- **MAC**: corresponding to the antenna that is going to ve installed in the customer's house or where the signal is going to be received.
-- **Model**: this list will show the models that every operator uses in their network.
-- **Speed Profile**: the fare we want that antenna or PPoE to have.
-- **PPPoE Username/Password**: in the case the connection works with PPoE instead of DHCP.
+| Field | What it is for |
+| --- | --- |
+| **Speed profile** | The plan, defined beforehand on the OLT and in [CPE Profiles](/krill2/isp-customer/cpe-profiles.html). |
+| **Line profile** | The VLAN map used when provisioning the ONT. |
+| **TV profile** | Turns TV on or off in the service. |
+| **VoIP profile** and **WiFi profile** | Telephony and WiFi templates. |
+| **Address profile** | How the IP is assigned: *Public* (public range), *NAT* (NATed range) or *Fixed* (Krill reserves the CPE's fixed IP and does not hand it out by DHCP). |
 
-#### DOCSIS technology
+### IP, PPPoE and WiFi
 
-To register a modem we are going to need:
+- **IP**: the **Fixed IP address** reserved for the CPE, the **Fixed IP/mask to set in LAN side** and the **Metro ethernet VLAN** if the service is Metro Ethernet.
+- **PPPoE**: **User** and **Password**, if the connection works over PPPoE rather than DHCP.
+- **WiFi**: the wireless network **SSID** and **Password**.
 
-- **MAC**: the mac of the device that is going to be installed in the customer's house.
-- **Model**: is a list where the correct model for provision needs to be selected.
-- **Speed Profile**: the fare or speed that is going to be assigned to the modem.
+### Settings
 
-#### G.HN technology
+| Option | Effect |
+| --- | --- |
+| **Active** | When ticked, the CPE is registered in the service. |
+| **Access the internet** | When ticked, the device gets a browsing IP. |
+| **Is a probe** | Marks the device as a probe. |
+| **Enable notifications** | Krill reports any event of the CPE in the chat. |
+| **Must register VoIP lines in external Server** | The phones register on a server other than Krill's. |
 
-To register a G.HN we are going to need:
+### Administrative info and map
 
-- **MAC**: the mac of the device that is going to be installed in the customer's house so we can identify it and give it an IP.
-- **Model**: is a list where the correct G.HN model for provision needs to be selected.
-- **Speed Profile**: the fare or speed that is going to be assigned for this connection.
+The device's topology and location data:
 
-### Administrative Info Tab
+- **Topology**: the CTO it is connected to or any outside plant data. On GPON, with the syntax used to identify fibres.
+- **External ID**: the device identifier in another system.
+- **Country**, **City**, **Locality**, **Postal Code** and **Address** of the installed device.
+- **Latitude** and **Longitude**. The map proposes addresses and lets you set the position by clicking on it, as in the customer page.
+- **Notes**: comments that do not affect provisioning or configuration.
 
-![ISP CPE Administrative Info](/img/krill2/isp-customer/0203.png)
+### The CPE's POTS lines
 
-In the Administrative Info tab the blanks related with the topology and the device's localization are grouped. Here we can find:
+If the device has phone ports, its lines are edited in the CPE's own page:
 
-- **Topology**: Information about the CTO in which the device is connected, or any other impotant information for the management of the network.
-- **External ID**: Device's external ID.
-- **Dirección**: Information about the device's country, city, neighborhood, postal code and address.
-- **Latitude y Longitude**: It can be filled with the coordinates to choose its position in the world map.
-- **Notes**: un comentario para identificar o marcar el equipo.
+| Field | What it is for |
+| --- | --- |
+| **CLI** | The line's phone number (up to 16 characters). If two lines share a CLI, the form warns you. |
+| **Label** | A name or identifier for the line (up to 30 characters). |
+| **Context** | The [call context](/krill2/isp-customer/contexts.html). |
+| **Language** | Language of the voicemail and PBX options. |
+| **DTMF** | The phone's DTMF mode. |
+| **SIP username** and **SIP password** | Needed only when registering on an external server. Optional when registering on Krill's PBX. |
+| **PBX Ext.** | Marks the line as an extension of the virtual PBX. |
+| **Voicemail password** | The voicemail password (up to 8 characters). |
 
-### POTSes Tab
+## Bulk actions on several CPEs
 
-![ISP CPE POTSes](/img/krill2/isp-customer/0204.png)
+Ticking the checkboxes of several rows shows the bulk actions:
 
-If the device has available telephony ports we can configure them through the different blanks:
+- **Delete selected**: deletes the CPEs and also their POTS lines. It cannot be undone.
+- **Set lat/long selected**: sets the same coordinates on all of them.
+- **Assign address profile**: applies one address profile to all of them, after asking for confirmation.
 
-- **CLI**: Phone number that we want to associate to the CPE.
-- **Label**: Name of the phone or something to identify it.
-- **Context**: Select the call context among the available ones.
-- **Language**: It determinates the language of the answering machine and the options on the central.
-- **Username y Password**: Only needed in the case that the phone is registered on an external telephony server.  If it is registered on Krill's PBX this are optional.
-- **DTMF**: It allows us to choose the DMTF of the phone.
-- **PBX Ext**: When is checked we choose the extension as a part of the virtual PBX.
-- **Voicemail Password**: We established the password for the voice mail.
+When done, the application shows a single notice with how many were processed and how many failed.

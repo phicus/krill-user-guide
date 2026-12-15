@@ -1,6 +1,6 @@
 ---
-title: ISP Customer | Potses
-description: POTSes' list and management.
+title: ISP Customer | POTSes
+description: Phone lines list.
 lang: en-US
 prev: /krill2/isp-customer/cpes
 next: /krill2/isp-customer/cpe-profiles
@@ -9,10 +9,31 @@ tags:
 - module
 - isp
 - potses
+- telephony
 - realm
 ---
-# ISP Customer | Potses
+# ISP Customer | POTs
 
-This view shows the POTses' list by Realm (a network can have one or more Realms), so you can see in one look the important information about them as well as access easily to their edition page in the file of the CPE to which they are associated.
+A **POTS** line (*Plain Old Telephone Service*) is a phone line of a CPE. This list gathers all the lines of the selected realm so you can see them at a glance and reach their editing quickly.
 
-![ISP CPEs POTSes](/img/krill2/isp-customer/0501.png)
+![POTs list](/img/krill2/isp-customer/vue3/pots.png)
+
+## What the list shows
+
+| Column | Content |
+| --- | --- |
+| **Port #** | The CPE phone port the line corresponds to; the one in use is highlighted. |
+| **Customer** and **CPE** | The customer and the CPE the line belongs to. Each is a link to its page. |
+| **CLI** | The line's phone number. |
+| **Label** | A name or identifier for the line. |
+| **SIP Username** and **SIP Password** | Registration credentials. |
+| **PBX Ext.** | Whether the line is an extension of the virtual PBX (*Yes* or *No*). |
+| **Context** | The call context applied to it. |
+| **Language** | Spanish, English, French, German, Italian, Portuguese or Catalan. |
+| **DTMF**, **Voicemail**, **Voicemail password** and **Billing profile** | The remaining line settings, available in the column selector. |
+
+The list supports **Export to CSV**, the **Realm** selector and selecting several rows to **Delete selected**.
+
+## Creating or changing a line
+
+Lines are **not added from this list**: they are created and edited in the page of the [CPE](/krill2/isp-customer/cpes.html#the-cpe-s-pots-lines) they belong to. The pencil in the **Actions** column takes you straight there.
