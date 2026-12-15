@@ -28,7 +28,7 @@ Each row is a call. The columns are:
 | **Source** | The source number. Clicking it filters the list by that number. |
 | **Destination** | The destination number. Clicking it filters the list by that number. |
 | **Duration** | For answered calls, the billable time (with a phone icon); for the rest, the call's duration. |
-| **Disposition** | How it ended: **Answered**, **No answer**, **Busy** or **Failed**, with its icon and colour. |
+| **Disposition** | How it ended: **Answered**, **No answer**, **Busy** or **Failed**, with its icon and color. |
 
 Clicking a row expands it and shows all the attributes of the record. The column selector in the corner of the table lets you show or hide columns.
 

@@ -38,7 +38,7 @@ Each row is a PBX. The columns are:
 | **Out DDI** | The DDI used for outgoing calls. |
 | **Ring time** | The seconds each extension rings. |
 
-The **Realm** selector in the header filters the list by realm, and the refresh button in the header reloads the data. The rest of the list behaviour (columns, order, filters in the URL) is described in the [module introduction](/krill2/pbx/index.html#how-lists-work).
+The **Realm** selector in the header filters the list by realm, and the refresh button in the header reloads the data.
 
 ## Creating a PBX
 
@@ -109,7 +109,7 @@ Defines where a call entering the PBX goes depending on when it arrives:
 | **Outside the schedule** | Calls arriving outside the schedule. |
 | **Holidays** | Calls arriving on one of the PBX's holidays. |
 
-The four fields are **destination** selectors. A destination can be **None** (no destination: the call is hung up) or an element of the PBX, shown with its icon, its colour and a `type:description` label: `pots` for an extension, `vm` for a voicemail, `grp` for a group, `que` for a queue and `rec` for a receptionist (for example `rec:Menu principal`). The same destination selectors appear in DDIs, groups, queues and receptionists.
+The four fields are **destination** selectors. A destination can be **None** (no destination: the call is hung up) or an element of the PBX, shown with its icon, its color and a `type:description` label: `pots` for an extension, `vm` for a voicemail, `grp` for a group, `que` for a queue and `rec` for a receptionist (for example `rec:Menu principal`). The same destination selectors appear in DDIs, groups, queues and receptionists.
 
 ### Outgoing
 
@@ -117,7 +117,7 @@ The four fields are **destination** selectors. A destination can be **None** (no
 
 ### Items
 
-Items are organised in five tabs. They all work the same way:
+Items are organized in five tabs. They all work the same way:
 
 - The **Add new …** button in the top right corner (or the big button, if the tab is empty) opens the creation dialog.
 - Each item is a card. Clicking the card or its pencil opens the edit dialog, and its trash can deletes it.
@@ -196,7 +196,7 @@ A schedule defines when the PBX is considered to be within the schedule. Each sc
     - the evening range (**Ev. from** and **Ev. to**), optional. The "to" fields are enabled once the matching "from" field is set.
 4. The trash can on the slot removes it. Save with **Update Schedule**.
 
-The schedule card summarises the active slots, for example `mon-fri: 09:00-14:00 / 16:00-19:00`. To save, an existing schedule needs at least one slot and every slot must have its days and morning range complete.
+The schedule card summarizes the active slots, for example `mon-fri: 09:00-14:00 / 16:00-19:00`. To save, an existing schedule needs at least one slot and every slot must have its days and morning range complete.
 
 ### History
 
