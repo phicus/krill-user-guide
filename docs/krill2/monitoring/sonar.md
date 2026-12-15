@@ -29,7 +29,26 @@ The card **color** is the worst state among the location's equipment that is not
 | Purple | There are unreachable hosts (*Unreachable*). |
 | Orange | There are hosts in unknown state, or critical services while the host itself is fine. |
 
-The bottom strip also tells you what kind of problem it is: one icon for hosts, another for services and a first-aid icon (🏥) for **handled** ones, that is, those that already have an acknowledgement (ACK) or a downtime. With the large grid the exact number of each state is shown, and hovering the card displays the full host and service breakdown.
+The bottom strip summarizes the problems of the location **that nobody has handled yet**. Only the icons that are needed appear: if the location is clean, the strip stays empty.
+
+With the small grid, the strip shows up to three icons, without numbers:
+
+- **One icon for hosts**, showing the worst state among the hosts with problems: circle with an exclamation mark (*Down*), magnifier over a document (*Unreachable*) or circle with a question mark (*Unknown*).
+- **One icon for services**, showing the worst state among the services with problems: circle with an exclamation mark (*Critical*), warning triangle (*Warning*) or circle with a question mark (*Unknown*).
+- **A first-aid icon (🏥)** if there are **handled** problems, that is, problems that already have an acknowledgement (ACK) or a downtime.
+
+With the large grid, instead of one icon per category each state is shown with its **exact number**, in this order, hiding those that are zero:
+
+| Icon | What it counts |
+| --- | --- |
+| Circle with an exclamation mark | Hosts *Down* |
+| Circle with an exclamation mark | Services *Critical* |
+| Magnifier over a document | Hosts *Unreachable* |
+| Warning triangle | Services *Warning* |
+| Circle with a question mark | Hosts and services *Unknown*, added together |
+| First-aid kit (🏥) | Handled problems (with ACK or downtime), hosts and services |
+
+Handled problems are not counted in the other icons: they appear only under the first-aid kit. Hovering over the strip shows the full host and service breakdown.
 
 ::: tip
 A location can stay green and still show a warning icon: it has services in *Warning*, which do not change the card color but are worth checking.

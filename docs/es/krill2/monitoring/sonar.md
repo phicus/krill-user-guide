@@ -29,7 +29,26 @@ El **color** de la tarjeta lo marca el peor estado de los equipos de la ubicaci�
 | Púrpura | Hay hosts inalcanzables (*Unreachable*). |
 | Naranja | Hay hosts en estado desconocido, o servicios críticos sin que el host falle. |
 
-La franja inferior indica además qué tipo de problema hay: un icono para los hosts, otro para los servicios y un icono de botiquín (🏥) para los **gestionados**, es decir, los que ya tienen un reconocimiento (ACK) o un tiempo de inactividad (*downtime*). Con la cuadrícula grande se muestra el número exacto de cada estado, y al pasar el ratón por encima aparece el desglose completo de hosts y servicios.
+La franja inferior resume qué problemas tiene la ubicación **que nadie ha gestionado todavía**. Solo aparecen los iconos que hacen falta: si la ubicación está limpia, la franja queda vacía.
+
+Con la cuadrícula pequeña, la franja muestra hasta tres iconos, sin números:
+
+- **Un icono para los hosts**, que indica el peor estado entre los hosts con problemas: círculo con exclamación (*Down*), lupa sobre un documento (*Unreachable*) o círculo con interrogante (*Unknown*).
+- **Un icono para los servicios**, que indica el peor estado entre los servicios con problemas: círculo con exclamación (*Critical*), triángulo de aviso (*Warning*) o círculo con interrogante (*Unknown*).
+- **Un icono de botiquín (🏥)** si hay problemas **gestionados**, es decir, que ya tienen un reconocimiento (ACK) o un tiempo de inactividad (*downtime*).
+
+Con la cuadrícula grande, en lugar de un icono por categoría se muestra cada estado con su **número exacto**, en este orden y ocultando los que valen cero:
+
+| Icono | Qué cuenta |
+| --- | --- |
+| Círculo con exclamación | Hosts *Down* |
+| Círculo con exclamación | Servicios *Critical* |
+| Lupa sobre un documento | Hosts *Unreachable* |
+| Triángulo de aviso | Servicios *Warning* |
+| Círculo con interrogante | Hosts y servicios *Unknown*, sumados |
+| Botiquín (🏥) | Problemas gestionados (con ACK o *downtime*), de hosts y de servicios |
+
+Los problemas gestionados no se cuentan en los demás iconos: aparecen solo en el botiquín. Al pasar el ratón por encima de la franja aparece el desglose completo de hosts y servicios.
 
 ::: tip
 Una ubicación puede seguir en verde y mostrar un icono de aviso: significa que tiene servicios en *Warning*, que no llegan a cambiar el color de la tarjeta pero conviene revisar.
