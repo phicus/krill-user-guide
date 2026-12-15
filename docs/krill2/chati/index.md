@@ -28,7 +28,7 @@ The main screen shows one row per Slack channel with its closed conversations. W
 | Column | What it shows |
 | --- | --- |
 | **Channel** | Slack channel name. |
-| **Level** | Channel level, from 0 to 4, with a colored tag (**Level 0** grey, 1 green, 2 yellow, 3 orange and 4 red). |
+| **Level** | Channel level, from 0 to 4, with a colored tag (**Level 0** gray, 1 green, 2 yellow, 3 orange and 4 red). |
 | **Conversations** | Number of closed conversations in the channel. |
 | **Monthly convs** | Conversations of the channel per month. |
 | **First conv** | Date of the first conversation. |
