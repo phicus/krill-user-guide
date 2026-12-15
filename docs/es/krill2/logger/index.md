@@ -1,51 +1,34 @@
 ---
 title: Logger
-description: Reporte de logs de la API y del panel de administración.
+description: Registro de quién hizo qué en la plataforma, tanto en la administración como en la API.
 lang: es-ES
 prev: null
-next: null
-sidebar: auto
+next: admin-logs
 tags:
 - krill2
-- module
+- módulo
 - logger
+- registros
 - admin
 - api
 ---
-# Logger
+# Logger (Registros)
 
-Desde este módulo podremos visualizar los logs referentes a las peticiones desde el API y el panel de administración.
+**Logger** registra quién hizo qué en la plataforma. Sirve para auditar los cambios hechos desde la administración, para ver qué peticiones recibe la API y para encontrar el origen de un error cuando hay un CRM u otro sistema externo integrado con Krill.
 
-<p align="center"><img src="/img/krill2/logger/00-logger-menu.png" width="433"></p>
+El menú lateral tiene tres entradas:
 
-En el dashboard principal se puede previsualizar, de forma predeterminada, los últimos logs del API.
+| Entrada | Qué muestra |
+| --- | --- |
+| **Panel de Registros** | Un resumen de la actividad de las últimas 24 horas. Es esta página. |
+| [**Log del Admin**](/es/krill2/logger/admin-logs.html) | Las acciones hechas en la administración: altas, cambios y borrados. |
+| [**Reportes de API**](/es/krill2/logger/api-reports.html) | Las peticiones recibidas por la API, con su resultado y sus datos. |
 
-![Logger Dashboard](/img/krill2/logger/01-logger-dashboard.png)
+## El panel de registros
 
-Desde aquí podemos acceder a:
-- [Reporte del panel de administración](/es/krill2/logger/#reporte-del-panel-de-administracion): desde aquí podemos visualizar todas las acciones referentes a la creación, modificación o eliminación de los cpes o potses.
-- [Reporte de la API](/es/krill2/logger/#reporte-de-la-api): logs referentes a las peticiones que se realizan vía api. Esta parte cobra mayor interés cuando hay un CRM externo asociado a isp de krill, ya que se pueden visualizar todas las acciones y posibles errores.
+![Panel de registros](/img/krill2/logger/vue3/dashboard.png)
 
+La pantalla de inicio, **Logger Dashboard**, tiene dos partes:
 
-## Reporte del panel de administración
-
-![Admin reports](/img/krill2/logger/02-admin-reports.png)
-
-Desde esta vista se puede visualizar todas aquellas acciones realizadas desde el panel de administración clásico (Krill v1) y quedan registradas las altas, modificaciones y borrado de:
-
-* Customers
-* CPE
-* POTSes
-* Users
-
-En el reporte podremos ver la fecha, quien realizó la acción, el tipo de dato que modificó así como el tipo de modificación y datos que se cambiaron. 
-
-## Reporte de la API
-
-![APO Reports](/img/krill2/logger/03-api-reports.png)
-
-El reporte de la API permite mostrar todos los detalles realcionados con la fecha, usuario, su IP, qué tipo de acción realizó, la URL de la API implicada, tiempos de respuesta, así como los datos que se enviaron para modificar. 
-
-::: tip
-En ambas vistas podemos realizar filtrado, no solo por fechas, si no por diversos criterios como: Usuario, tipo de petición, tipo de dato modificado, etc.
-:::
+- **Menu Shortcuts**: un acceso directo a **Admin Logs** y otro a **API Reports**.
+- **Latest API requests**: las últimas peticiones a la API, con método y ruta, usuario, dirección IP de origen y cuánto hace que se recibieron. Al pulsar una fila se abre esa petición en **Reportes de API**. **View all** abre la lista completa.

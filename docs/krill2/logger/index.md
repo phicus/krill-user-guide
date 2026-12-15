@@ -1,51 +1,34 @@
 ---
 title: Logger
-description: Log reports from API and Admin panel.
+description: A record of who did what on the platform, in both the admin and the API.
 lang: en-US
 prev: null
-next: null
-sidebar: auto
+next: /krill2/logger/admin-logs
 tags:
 - krill2
 - module
 - logger
+- logs
 - admin
 - api
 ---
 # Logger
 
-From this module we can view the logs referring to the requests from the API and the administration panel.
+**Logger** records who did what on the platform. Use it to audit the changes made from the admin, to see which requests the API receives and to find the origin of an error when an external CRM or another system is integrated with Krill.
 
-<p align="center"><img src="/img/krill2/logger/00-logger-menu.png" width="433"></p>
+The side menu has three entries:
 
-In the main dashboard, you can preview, by default, the latest API logs.
+| Entry | What it shows |
+| --- | --- |
+| **Logger Dashboard** | A summary of the last 24 hours of activity. This page. |
+| [**Admin Logs**](/krill2/logger/admin-logs.html) | The actions made in the admin: additions, changes and deletions. |
+| [**API Reports**](/krill2/logger/api-reports.html) | The requests received by the API, with their result and data. |
 
-![Logger Dashboard](/img/krill2/logger/01-logger-dashboard.png)
+## The dashboard
 
-From here we can access:
-- [Admin reports](/krill2/logger/#logger-dashboard): from here we can view all the actions related to the creation, modification or deletion of cpes or potses.
-- [API Reports](/krill2/logger/#api-reports): logs referring to the requests that are made via api. This part is more interesting when there is an external CRM associated with the krill isp, since all the actions and possible errors can be viewed.
+![Logger dashboard](/img/krill2/logger/vue3/dashboard.png)
 
+The home screen, **Logger Dashboard**, has two parts:
 
-## Logger Dashboard
-
-![Admin reports](/img/krill2/logger/02-admin-reports.png)
-
-From this view you can see all those actions carried out from the classic administration panel (Krill v1) and the registrations, modifications and deletion of:
-
-* Customers
-* CPE
-* POTSes
-* Users
-
-In the report we can see the date, who performed the action, the type of data that was modified as well as the type of modification and data that was changed. 
-
-## API Reports
-
-![APO Reports](/img/krill2/logger/03-api-reports.png)
-
-The API report allows you to show all the details related to the date, user, their IP, what type of action was performed, the URL of the API involved, response times, as well as the data that was sent to modify. 
-
-::: tip
-In both views we can perform filtering, not only by dates, but by various criteria such as: User, type of request, type of modified data, etc.
-:::
+- **Menu Shortcuts**: a shortcut to **Admin Logs** and another to **API Reports**.
+- **Latest API requests**: the latest requests to the API, with method and path, user, source IP address and how long ago they were received. Clicking a row opens that request in **API Reports**. **View all** opens the full list.
