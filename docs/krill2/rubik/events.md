@@ -35,7 +35,7 @@ The top bar lets you narrow the list:
 The **Select Date Range** dialog offers two ways to choose the period:
 
 - **Quick Selection**: **Last hour**, **Last 6 hours**, **Last 12 hours**, **Last 24 hours**, **Last 7 days** and **Last 30 days**.
-- **Custom Range**: **Start Date & Time** and **End Date & Time**. The **Selected Range** section summarises the chosen period.
+- **Custom Range**: **Start Date & Time** and **End Date & Time**. The **Selected Range** section summarizes the chosen period.
 
 Click **Accept** to apply the range or **Close** to discard it. If the start date is not before the end date, the picker warns that the range is not valid. If the range contains no events, the list shows **No events in this date range.**
 

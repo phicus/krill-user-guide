@@ -127,7 +127,7 @@ It shows a table with the ticket events and, beside it, the **Events history** a
 | **Held** | `Held` | Highlighted on the dashboard: waiting on us; orange. |
 | **Rejected** | `Rejected` | Finished state; red. |
 | **Resolved** | `Resolved` | Finished state; green. |
-| **Closed** | `Closed` | Finished state; grey. |
+| **Closed** | `Closed` | Finished state; gray. |
 | **Cancelled** | `Cancelled` | Finished state; red. |
 
 ::: tip Exact meaning

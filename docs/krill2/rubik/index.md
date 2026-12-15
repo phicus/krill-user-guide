@@ -64,7 +64,7 @@ If the application cannot load the owner settings, it warns that the owner filte
 
 The services, tickets and events lists work the same way:
 
-- **Search.** The search field in the toolbar filters the list. The text is applied when you press **Enter** or clear the field. The global search bar in the header also recognises the `owner`, `partner`, `state` and `state_group` filters in `key:value` format.
+- **Search.** The search field in the toolbar filters the list. The text is applied when you press **Enter** or clear the field. The global search bar in the header also recognizes the `owner`, `partner`, `state` and `state_group` filters in `key:value` format.
 - **Owner (or partner) and state filters.** They are dropdowns in the toolbar; clear them with the cross of the field.
 - **Filters in the URL.** The search, filters, page, number of rows and order are saved in the page address. Copying it shares the same result with a colleague.
 - **Columns.** The columns icon in the corner of the table lets you show or hide columns and **Reset columns**. The choice is remembered for each list.

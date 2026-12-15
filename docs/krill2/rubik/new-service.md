@@ -91,7 +91,7 @@ The **Code** tab is for when you already know the identifier of the address at t
 
 1. Type the code in **IUA / GESCAL code**.
 2. Click **Search** or press **Enter**.
-3. A card appears for each owner and product that recognises the code, with the owner label and the code. Click the button with the product name to verify coverage.
+3. A card appears for each owner and product that recognizes the code, with the owner label and the code. Click the button with the product name to verify coverage.
 
 If the code returns nothing, the application says **No matches found**. The cross in the field clears the code and the results.
 
