@@ -19,16 +19,14 @@ tags:
 
 ![MonitoringCPE](/img/krill2/monitoring/vue3/cpe-overview.png)
 
-The page has **six tabs** in the left menu. The `?tab=` URL parameter allows linking directly to one of them.
+The page has six tabs in the left menu.
 
-| Tab | Contents |
-|---|---|
-| Overview | Basic information, services and timeline |
-| Settings | Device settings, including WiFi radio settings |
-| Devices | Devices connected by LAN and WiFi |
-| Diagnostics | Ping, DNS, speed test, traceroute and WiFi site survey |
-| Graphs | CPE metrics, with real-time graphs |
-| Extra actions | Only appears if actions are configured |
+- **Overview**: basic information, services and timeline.
+- **Settings**: device settings, including WiFi radio settings.
+- **Devices**: devices connected by LAN and WiFi.
+- **Diagnostics**: ping, DNS, speed test, traceroute and WiFi site survey.
+- **Graphs**: CPE metrics, with real-time graphs.
+- **Extra actions**: only appears if actions are configured.
 
 ::: tip
 The Devices, Diagnostics and Graphs tabs are **disabled** if the CPE does not offer data for them. Diagnostics is also disabled if the ACS does not respond to ping.
@@ -46,10 +44,10 @@ The header shows the state of the CPE, the associated phone (POTS) and the links
 - **Reprovision**: reprovisions the ONT; removes its service ports and inserts them again.
 - **Factory**: resets the ONT to factory settings.
 - **Reconfig**: reconfigures the ONT with an ACS session.
-- **CPE Edition**: opens the Customer part of the CPE in another tab.
-- **Show in worldmap**: opens in another tab a search with that CPE in the [WorldMap](/krill2/monitoring/worldmap).
+- **Edit in Customers**: opens the Customer part of the CPE in another tab.
+- **Show in WorldMap**: opens in another tab a search with that CPE in the Worldmap.
 - **CDR Table**: filters the calls of the phone associated with the CPE.
-- **CWMP Table**: filters the [TR-069 sessions](/krill2/monitoring/cwmp-table) of the CPE.
+- **CWMP Viewer**: filters the TR-069 sessions.
 
 ## Overview
 
@@ -112,7 +110,7 @@ Allows configuring the WiFi channels, the transmission power, the channel change
 
 ## Devices
 
-Devices connected to the CPE by LAN and WiFi, with their name, frequency band, SSID, IP, MAC, etc. The *Refresh devices* button asks the device for an updated list; the date indicates when it was last requested.
+Devices connected to the CPE by LAN and WiFi, with their name, frequency band, SSID, IP, MAC, etc. The **Refresh devices** button asks the device for an updated list; the date indicates when it was last requested.
 
 ## Diagnostics
 

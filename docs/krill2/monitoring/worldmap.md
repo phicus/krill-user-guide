@@ -1,5 +1,5 @@
 ---
-title: Monitoring | WorldMap
+title: Monitoring | Worldmap
 description: World map with the position of the various network devices.
 lang: en-US
 prev: /krill2/monitoring/pon-status
@@ -10,14 +10,16 @@ tags:
 - monitoring
 - worldmap
 ---
-# Monitoring | WorldMap
+# Monitoring | Worldmap
 
-The hosts of the filter on a map.
+The hosts of the filter positioned on a map. Depending on their state, they are painted in one color or another.
 
 ![MonitoringWorldmap](/img/krill2/monitoring/vue3/list-worldmap.png)
 
-::: warning
-If the search returns more results than the limit, only the first ones are drawn and a notice says so: you have to narrow the filter. Hosts without coordinates are counted separately.
+When opened without a search, the map shows only the devices of the core group with a business impact of 2 or more, resulting in the main devices of the network.
+
+::: tip
+If the search returns more results than the limit, only the first ones are drawn and a notice says that you must narrow the filter. Hosts without coordinates are counted separately.
 :::
 
 Map options:

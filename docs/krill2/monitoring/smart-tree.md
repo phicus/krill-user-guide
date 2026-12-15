@@ -12,11 +12,10 @@ tags:
 ---
 # Monitoring | Smart Tree
 
-The hosts of the filter as a **network joined to its locations**.
+The hosts of the filter as a **network joined to its locations**, creating a topological map of the network.
 
 ![MonitoringSmartTree](/img/krill2/monitoring/vue3/list-smart-tree.png)
 
-- There is a **network mode** and a **tree mode**.
-- Empty locations can be shown or hidden.
-- You can filter by host type and search hosts or locations by name.
-- Selecting a host or a location opens a **side panel with its detail**.
+This view lets us draw each device with its ancestors and descendants, linking them to one another and showing different live information about their state.
+
+You can also click a device to view its path or network route. In addition, a summary of the state of both the device and its services is shown in a side panel.

@@ -83,4 +83,4 @@ These preferences (order, size, CPEs and sound) are saved per user.
 
 ## Alert sound
 
-When a location **starts having problems**, Sonar plays a sound. It is useful on operations screens watched from a distance. It can be muted from the ⋮ menu if it becomes annoying.
+When a location **starts having problems**, Sonar plays a sound. It is useful on operations screens watched from a distance. It can be muted from the ⋮ menu if preferred.

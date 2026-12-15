@@ -15,27 +15,27 @@ tags:
 
 [[toc]]
 
-The host page is the main element of host monitoring in Krill. It is generated for each network device or server (for CPEs there is a [specific page](/krill2/monitoring/cpe)) and opens from any list.
+The host page is the main element of host monitoring in Krill. It is generated for each network device or server (for CPEs there is a specific page) and opens from any list.
 
 It gathers the information obtained by the Krill services, in real time and with the history of those that are recorded.
 
 ![MonitoringHost](/img/krill2/monitoring/vue3/host-overview.png)
 
-A **tab bar** gives access to each aspect of the host; tabs with no content for that host are hidden or disabled. The header shows the name, the device type and its state, and on the right:
+A tab bar gives access to each aspect of the host. Tabs with no content for that host are hidden or disabled. The header shows the name, the device type and its state, and on the right:
 
-- The **business impact** rating (stars).
+- The **business impact** rating, shown with star icons.
 - The **automatic refresh** switch: the page refreshes itself periodically and it can be disabled from here.
 - The **Actions** menu.
 
 ## Actions
 
-From the **Actions** dropdown the actions on that device are performed:
+From the **Actions** dropdown you perform the actions on that device:
 
-- **Recheck**: checks the state of the host and its services right now.
+- **Recheck**: checks the state of the host and its services at that moment.
 - **Acknowledge**: *acknowledges* the problem, marking it as seen so it no longer counts as pending.
 - **Schedule a downtime**: schedules a *downtime*, a period in which the host is not watched for alarm purposes.
 
-Depending on the device type, others are added, such as reboot, provision/unprovision or reconfigure. A problem that is acknowledged or inside a downtime becomes *handled* and stops counting as an [alarm](/krill2/monitoring/alarms).
+Depending on the device type, others are added, such as reboot, provision/unprovision or reconfigure.
 
 ## Host monitor
 
@@ -43,8 +43,8 @@ This is the initial tab (*OLT Monitor* in the image; *CPE Monitor* on a CPE). It
 
 **Technical data.** Model, location and the device identifiers it has defined: *Remote ID*, *DSN*, MAC, WAN MAC, MTA MAC and PPPoE user. The serial number has a button to switch between hexadecimal and ASCII. If the host has additional information, it is shown here.
 
-**Registration** (CPEs only). Where the device is registered: the OLT, the PON and the ONU ID, together with the registration state, tags, expiration date and uptime.
-- The menu next to the OLT links to its page, to the [Matrix](/krill2/monitoring/matrix), to the [Smart Tree](/krill2/monitoring/smart-tree) of that OLT and to the [PON status](/krill2/monitoring/pon-status).
+**Registrations** (CPEs only). Where the device is registered: the OLT, the PON and the ONU ID, together with the registration state, tags, expiration date and uptime.
+- The menu next to the OLT links to its page, to Matrix, to the Smart Tree of that OLT and to the PON status.
 - Clicking the PON directly opens the status of its ONUs.
 - Clicking a registration state opens the *All* list of the hosts with that same state.
 
@@ -52,11 +52,11 @@ This is the initial tab (*OLT Monitor* in the image; *CPE Monitor* on a CPE). It
 
 **Phones** (CPEs only). The POTS ports with their number, whether they have a PBX extension and whether they have voicemail. A button opens the calls of that phone in the CDR table.
 
-**LiveStatus Timeline.** A timeline with the state of each service and its last output message, along with the most important events (IPs, provisioning…). You can filter by service, change the date range and enable zoom. Two buttons open the full detail of the **logs** (state changes, with a search box) and of the **events** (with their data).
+**LiveStatus Timeline.** A timeline with the state of each service and its last output message, along with the most important events (IPs, provisioning…). You can filter by service, change the date range and enable zoom. Two buttons open the **Logs Table** (state changes, with a search box) and the **Events Table** (with their data).
 
 **Real-time charts.** Bandwidth, Tx/Rx and QoS, when the device offers those metrics.
 
-For the list of usual services of each technology, see the [CPE page](/krill2/monitoring/cpe#service-timeline).
+For the list of usual services of each technology, see the CPE page.
 
 ## Services
 
@@ -83,8 +83,8 @@ State changes and notifications sent for the host. A switch shows or hides the n
 They appear only when the host type offers them:
 
 - **Administrative**: administrative part of the customer (name, address, position on the map) and the host's **notes**.
-- **Technology**: technical information of the host and lists of *service ports* and WANs obtained from provisioning and from the ACS.
-- **Device**: the installed device and its ports, with the *Info* and *Lan Devices* tabs.
+- **Technology**: technical information of the host and lists of service ports and WANs obtained from provisioning and from the ACS.
+- **Device**: the installed device and its ports, with the *Information* and *Lan Devices* tabs.
 - **Diagnostics**: diagnostic tests on the devices that allow them; otherwise, it indicates that the host cannot launch them.
 - **Extra actions**: additional actions configured for the host.
 

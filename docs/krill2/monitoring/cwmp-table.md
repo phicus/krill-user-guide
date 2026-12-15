@@ -13,8 +13,16 @@ tags:
 ---
 # Monitoring | CWMP table
 
-CWMP (TR-069) sessions of the CPEs, filterable by address, manufacturer, model, software version, type and time.
+View that shows the information of the TR069 (CWMP) sessions that Krill has had with the different ONUs/routers of the network.
 
+The table shows the cpeID, the IP address of the TR069 WAN, the manufacturer of the device, the model it identifies itself with, the software version of the device, the session type and the time each session started and ended.
+
+Clicking the left arrow icon of each session expands the detail of the data received for that session.
 ![MonitoringCWMP](/img/krill2/monitoring/vue3/list-cwmp.png)
 
-From each row you can go to the host. When you arrive from a CPE the table comes filtered by it, and **"View all CWMP entries"** removes that filter.
+::: tip
+The table can be filtered by address, manufacturer, model, software version, type and time. In addition, from each row you can go to any host in the list by clicking its name.
+:::
+
+Opening the date menu lets you choose the time interval in which to view the sessions.
+![MonitoringCWMPTiempo](/img/krill2/monitoring/vue3/list-cwmp-time.png)
