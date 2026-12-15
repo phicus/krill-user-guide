@@ -25,7 +25,7 @@ Each row is a closed session. The columns are:
 | Column | What it shows |
 | --- | --- |
 | **CPE** | CPE name in Krill. Clicking it opens that CPE in Monitoring. |
-| **Username** | Username the session was dialled with. |
+| **Username** | Username the session was dialed with. |
 | **Calling Station ID** | Device identifier, usually its MAC, with a button to copy it. |
 | **NAS** | IP of the NAS that served the session. |
 | **Framed IP** | IP the session had, with a button to copy it. |

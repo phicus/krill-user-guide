@@ -45,7 +45,7 @@ If the pool has no assigned addresses, the list says *No addresses in this pool*
 
 ## Statistics
 
-The **Stats** panel on the side summarises the chosen pool with a doughnut chart and three figures:
+The **Stats** panel on the side summarizes the chosen pool with a doughnut chart and three figures:
 
 | Figure | Meaning |
 | --- | --- |
