@@ -124,6 +124,7 @@ const radiusSidebar = {
         // collapsible: true,
         children: [
             {link: '/krill2/radius/sessions.md', text: 'Sessions'},
+            {link: '/krill2/radius/history.md', text: 'History'},
             {link: '/krill2/radius/ip-pools.md', text: 'IP Pools'},
         ],
     }],
@@ -132,6 +133,7 @@ const radiusSidebar = {
         // collapsible: true,
         children: [
             {link: '/es/krill2/radius/sessions.md', text: 'Sesiones'},
+            {link: '/es/krill2/radius/history.md', text: 'Historial'},
             {link: '/es/krill2/radius/ip-pools.md', text: 'Pools de IPs'},
         ]
     }],
@@ -143,7 +145,9 @@ const rubikSidebar = {
         // collapsible: true,
         children: [
             {link: '/krill2/rubik/services.md', text: 'Services'},
+            {link: '/krill2/rubik/new-service.md', text: 'New service'},
             {link: '/krill2/rubik/trouble-tickets.md', text: 'Trouble tickets'},
+            {link: '/krill2/rubik/events.md', text: 'Events'},
         ],
     }],
     es: [{
@@ -151,7 +155,9 @@ const rubikSidebar = {
         // collapsible: true,
         children: [
             {link: '/es/krill2/rubik/services.md', text: 'Servicios'},
+            {link: '/es/krill2/rubik/new-service.md', text: 'Nuevo servicio'},
             {link: '/es/krill2/rubik/trouble-tickets.md', text: 'Tickets de incidencias'},
+            {link: '/es/krill2/rubik/events.md', text: 'Eventos'},
         ]
     }],
 }
@@ -162,6 +168,7 @@ const installerToolsSidebar = {
         // collapsible: true,
         children: [
             {link: '/krill2/installer-tools/', text: 'Installer Tools'},
+            {link: '/krill2/installer-tools/pending-works.md', text: 'Pending Works'},
         ],
     }],
     es: [{
@@ -169,6 +176,7 @@ const installerToolsSidebar = {
         // collapsible: true,
         children: [
             {link: '/es/krill2/installer-tools/', text: 'Herramientas del Instalador'},
+            {link: '/es/krill2/installer-tools/pending-works.md', text: 'Trabajos Pendientes'},
         ]
     }],
 }
@@ -222,15 +230,63 @@ const loggerSidebar = {
         // collapsible: true,
         children: [
             {link: '/krill2/logger/', text: 'Logger'},
+            {link: '/krill2/logger/admin-logs.md', text: 'Admin Logs'},
+            {link: '/krill2/logger/api-reports.md', text: 'API Reports'},
         ],
     }],
     es: [{
-        text: 'Logger',
+        text: 'Registros',
         // collapsible: true,
         children: [
-            {link: '/es/krill2/logger/', text: 'Logger'},
+            {link: '/es/krill2/logger/', text: 'Registros'},
+            {link: '/es/krill2/logger/admin-logs.md', text: 'Log del Admin'},
+            {link: '/es/krill2/logger/api-reports.md', text: 'Reportes de API'},
         ]
     }],
+}
+
+const kermitSidebar = {
+    en: [{
+        text: 'Kermit',
+        children: [
+            {link: '/krill2/kermit/', text: 'Kermit | Reporting'},
+            {link: '/krill2/kermit/leases.md', text: 'DHCP leases'},
+        ],
+    }],
+    es: [{
+        text: 'Kermit',
+        children: [
+            {link: '/es/krill2/kermit/', text: 'Kermit | Informes'},
+            {link: '/es/krill2/kermit/leases.md', text: 'Concesiones DHCP'},
+        ]
+    }],
+}
+
+const planktonSidebar = {
+    en: [{
+        text: 'Plankton',
+        children: [
+            {link: '/krill2/plankton/', text: 'Plankton'},
+            {link: '/krill2/plankton/services.md', text: 'GPON services'},
+        ],
+    }],
+    es: [{
+        text: 'Plankton',
+        children: [
+            {link: '/es/krill2/plankton/', text: 'Plankton'},
+            {link: '/es/krill2/plankton/services.md', text: 'Servicios GPON'},
+        ]
+    }],
+}
+
+const chatiSidebar = {
+    en: [{ text: 'Chati', children: [{link: '/krill2/chati/', text: 'Chati'}] }],
+    es: [{ text: 'Chati', children: [{link: '/es/krill2/chati/', text: 'Chati'}] }],
+}
+
+const adminSidebar = {
+    en: [{ text: 'Admin', children: [{link: '/krill2/admin/', text: 'Schemas (Admin)'}] }],
+    es: [{ text: 'Admin', children: [{link: '/es/krill2/admin/', text: 'Esquemas (Admin)'}] }],
 }
 
 const apiSidebar = {
@@ -282,6 +338,9 @@ const main = {
         '/krill2/radius/': radiusSidebar.en,
         '/krill2/rubik/': rubikSidebar.en,
         '/krill2/installer-tools/': installerToolsSidebar.en,
+        '/krill2/logger/': loggerSidebar.en,
+        '/krill2/plankton/': planktonSidebar.en,
+        '/krill2/admin/': adminSidebar.en,
         '/krill2/isp-cli': ispCliSidebar.en,
         '/krill2/api/api-v2': apiSidebar.en,
         '/krill2/changelog': changelogSidebar.en,
@@ -298,6 +357,9 @@ const main = {
         '/es/krill2/radius/': radiusSidebar.es,
         '/es/krill2/rubik/': rubikSidebar.es,
         '/es/krill2/installer-tools/': installerToolsSidebar.es,
+        '/es/krill2/logger/': loggerSidebar.es,
+        '/es/krill2/plankton/': planktonSidebar.es,
+        '/es/krill2/admin/': adminSidebar.es,
         '/es/krill2/isp-cli': ispCliSidebar.es,
         '/es/krill2/api/api-v2': apiSidebar.es,
         '/es/krill2/changelog': changelogSidebar.es,

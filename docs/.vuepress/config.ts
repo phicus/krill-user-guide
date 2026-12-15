@@ -27,6 +27,15 @@ export default defineUserConfig({
         sidebarDepth: 2,
         contributors: false
     }),
+    // Docs internas (solo en el repo): no se compilan ni se publican
+    pagePatterns: [
+        '**/*.md',
+        '!.vuepress',
+        '!node_modules',
+        '!**/krill2/chati/**',
+        '!**/krill2/kermit/**',
+        '!**/krill2/plankton/**',
+    ],
     lang: locales.defaultLanguage,
     locales: locales.config,
     plugins: [
