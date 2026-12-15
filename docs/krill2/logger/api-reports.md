@@ -27,7 +27,7 @@ Each row is a request. By default the last **24 hours** are shown, newest first.
 | **User** | The user who made it. If there is none, *Local server* is shown. |
 | **Remote Addr** | Source IP. Click it to copy it to the clipboard. |
 | **Response time** | Seconds Krill took to answer. Useful to spot slow requests. |
-| **Status Code** | HTTP result, colour-coded: green for 2xx, amber for 4xx, red for 5xx and grey for the rest (for example redirects). |
+| **Status Code** | HTTP result, color-coded: green for 2xx, amber for 4xx, red for 5xx and gray for the rest (for example redirects). |
 | **Method** | `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. |
 | **Path** | The API address that was called, for example `/api/v2/isp/cpes/`. |
 | **Host** | The server that handled the request. |
