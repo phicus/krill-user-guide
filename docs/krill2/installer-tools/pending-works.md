@@ -45,7 +45,7 @@ The collapsible **Extra settings** panel holds optional data sent along with the
 | **SSID** | Wi-Fi network name. At most 32 characters. |
 | **Wi-Fi password** | Between 8 and 64 characters. |
 | **DSN** | It cannot be the same as the serial number. |
-| **Topology (NAP)** | Only shown if your user has access to the GIS module. It lets you search the NAP by name or pick it on a map centred on your location. |
+| **Topology (NAP)** | Only shown if your user has access to the GIS module. It lets you search the NAP by name or pick it on a map centered on your location. |
 
 ::: warning Leaving with work half done
 If you have picked a CPE or a serial number and leave the screen without validating, the application asks for confirmation before discarding your work.
@@ -55,7 +55,7 @@ If you have picked a CPE or a serial number and leave the screen without validat
 
 After validating, the device appears in **CPE Watcher**, waiting for data. Once it arrives, the list shows for each one:
 
-- A status indicator: a coloured dot if the device is online (the colour reflects the TxRx level) or an alert icon if there is a problem.
+- A status indicator: a colored dot if the device is online (the color reflects the TxRx level) or an alert icon if there is a problem.
 - The CPE name, its serial number (**S/N**) and its IP.
 - The registration on the OLT (**Reg**).
 - The optical levels (**TxRx**).
