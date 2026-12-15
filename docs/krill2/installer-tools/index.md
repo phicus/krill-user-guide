@@ -1,36 +1,37 @@
 ---
 title: Installer Tools
-description: Installer Tools.
+description: Tools for the installer technician to link ONUs to CPEs from a phone.
 lang: en-US
 prev: null
-next: null
+next: /krill2/installer-tools/pending-works
 tags:
 - krill2
-- modulo
+- module
+- installer tool
 - installer-tools
+- gpon
 ---
 # Installer Tools
 
-The Installer Tool is designed to make the ONTs installation easier for the network's installer technician. It takes a few seconds for the technician to register and make a ONT work with a mobile phone or a tablet.
+**Installer Tools** is designed for the people who install GPON equipment at the customer's home. In a few minutes a technician can link an ONU to the customer's CPE and check that it works, all from a phone or tablet and without going through the admin.
 
-It allows to register a CPE by registering the customer first; it uses the geolocalization of the mobile phone used to register the ONT and the SN is selected from the pending ONUs list.
+It has two screens:
 
-![ISP Customer Dashboard](/img/krill2/installer-tools/0001.png)
+| Screen | What it is for |
+| --- | --- |
+| **Installer** (home) | See how many ONUs are waiting to be configured, the CPEs the technician has validated and their status. This page. |
+| [**Pending Works**](/krill2/installer-tools/pending-works.html) | Link an ONU to a customer CPE, and follow or unlink the equipment already linked. |
 
-By filling the 3 gaps, the CPE's provision is processed. After that, the monitoring information will appear and the information can be modified in the CPE's file that appears here: [Customers module](/krill2/isp-customer/cpes.html#edicion-de-cpes).
-
-::: tip
-We can put the serial number in three different ways:
-
-1. Putting the digits in the corresponding gap.
-2. Displaying the list that appears in the gap.
-3. Clicking on the magnifying glass that gives acces to the pending configuration ONUS list ordered by OLT.
-
-![ISP Customer Unconfigured ONUs](/img/krill2/installer-tools/0002.png)
+::: tip Prerequisite
+The customer and their CPE must exist before the installation. They are created in [ISP Customer](/krill2/isp-customer/cpes.html). Installer Tools only links the ONU serial number to that CPE.
 :::
 
-Once it is selected, the device will appear in the **`CPE Watcher`** panel waiting for the OLTs information: granted IP, transmition thresholds, time since it was provisioned, etc.)
+## The home screen
 
-<p align="center"><img src="/img/krill2/installer-tools/0003.png" width="400"></p>
+![Installer Tools home](/img/krill2/installer-tools/vue3/dashboard.png)
 
-This information will allow the technician to know if some adiotional update on the installation is needed or to proccess, from the application, the unprovision of the device working and inserting a new one from the three dots menu that appears with every provisioned device.
+The home screen shows a single shortcut (**Menu Shortcuts**) to **Pending Works**.
+
+::: tip On mobile
+The Installer Tools screens are designed to be used from a phone: the buttons are large enough to tap with a finger.
+:::

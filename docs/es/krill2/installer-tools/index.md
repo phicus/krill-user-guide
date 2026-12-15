@@ -1,37 +1,37 @@
 ---
 title: Installer Tools
-description: Herramientas del instalador.
+description: Herramientas para que el técnico instalador vincule ONUs a CPEs desde el móvil.
 lang: es-ES
 prev: null
-next: null
+next: pending-works
 tags:
 - krill2
-- modulo
+- módulo
 - herramienta del instalador
 - installer-tools
+- gpon
 ---
-# Installer Tools
+# Installer Tools (Herramientas de instalación)
 
-La herramienta Installer tools está pensada para facilitar las instalaciones de ONTs al técnico instalador de la red. En cuestión de segundos un técnico puede dar de alta una ONT y hacerla funcionar con un móvil o tablet.
+**Installer Tools** está pensada para quien instala equipos GPON en casa del cliente. En cuestión de minutos, un técnico puede vincular una ONU al CPE de su cliente y comprobar que funciona, todo desde un móvil o una tablet y sin pasar por la administración.
 
-Permite dar de alta un CPE teniendo dado de alta previamente el Customer; usando la geolocalización del móvil con el que se da el alta y escogiendo el SN de la lista de ONUs pendientes.
+Tiene dos pantallas:
 
-![ISP Customer Dashboard](/img/krill2/installer-tools/0001.png)
+| Pantalla | Para qué sirve |
+| --- | --- |
+| **Instalador** (inicio) | Ver cuántas ONUs están pendientes de configurar, los CPEs que el técnico ha validado y su estado. Es esta página. |
+| [**Trabajos Pendientes**](/es/krill2/installer-tools/pending-works.html) | Vincular una ONU a un CPE de cliente, y seguir o desvincular los equipos ya vinculados. |
 
-Rellenando los 3 campos, se tramita la provisión del CPE. Más adelante se podrán ver los datos de monitorización del equipo o se le podrán modificar los datos necesarios yendo a su ficha de CPE en el [módulo Customers](/krill2/isp-customer/cpes.html#edicion-de-cpes).
-
-::: tip
-Podremos introducir el serial number de 3 maneras distintas:
-
-1. A mano introduciendo los dígitos en el campo correspondiente.
-2. Desplegando el listado que aparece en el campo.
-3. Pulsando en la lupa y accediendo al listado de ONUs pendientes de configurar agrupadas por OLT.
-
-![ISP Customer Unconfigured ONUs](/img/krill2/installer-tools/0002.png)
+::: tip Requisito previo
+El cliente y su CPE tienen que existir antes de la instalación. Se dan de alta en [ISP Customer](/es/krill2/isp-customer/cpes.html). Installer Tools solo vincula el número de serie de la ONU a ese CPE.
 :::
 
-Una vez solicitada, el equipo aparecerá en el panel de **`CPE Watcher`**, pendiente de recibir los datos de la cabecera: IP concedida, umbrales de transmisión, tiempo desde la provisión, etc.)
+## El inicio
 
-<p align="center"><img src="/img/krill2/installer-tools/0003.png" width="400"></p>
+![Inicio de Installer Tools](/img/krill2/installer-tools/vue3/dashboard.png)
 
-Estos datos permitirán saber al técnico de campo si es necesario que realice alguna actuación adicional sobre la instalación o bien tramite, desde la propia aplicación, la desprovisión del equipo actual e introducir uno nuevo desde el menú contextual de los tres puntos que aparece con cada equipo provisionado.
+La pantalla de inicio muestra un único acceso directo (**Menu Shortcuts**) a **Pending Works**.
+
+::: tip En el móvil
+Las pantallas de Installer Tools están pensadas para usarse con el teléfono: los botones son grandes para pulsarlos con el dedo.
+:::
