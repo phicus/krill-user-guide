@@ -14,21 +14,22 @@ tags:
 
 Krill's main view that can be used as the access page.
 
-The **Krill2's** web interface (KrillUI) uses the HTTPS protocol and it it accesed through the following link:
+The **Krill2** web interface (KrillUI) uses the HTTPS protocol and is accessed through the following link:
 - [https://XXX.phicus.es/login](https://XXX.phicus.es/login)
 
-Where **XXX** represents the operator's 3 letters acronym given by the Phicus team.
+Where **XXX** represents the operator's 3-letter acronym given by the Phicus team.
 
-For each customer a user and password will be needed:
+![Krill login](/img/krill2/main/vue3/login.png)
 
-- ***Username***: user's name.
-- ***Password***: user's password.
+To sign in, fill in:
 
-<p align="center"><img src="/img/krill2/main/0001.png" width="400"></p>
+- ***Username***: the user name.
+- ***Password***: the user password. The eye icon at the right of the field shows or hides what you type.
 
-On the bottom to the right we can see the version of Krill we are using at the momento.
+Then click **Login**. If the username or password is wrong, Krill shows an error notice at the top right and you can try again.
 
-::: tip
-In the next versions google is going to be available to be used as a log in method.
-:::
+Below the form you can see the Krill UI version currently in use.
 
+## Login with Google or Microsoft
+
+If the operator has configured an external provider, the form shows a **Login with Google** or **Login with Microsoft** button, which takes you to the provider's sign-in page.

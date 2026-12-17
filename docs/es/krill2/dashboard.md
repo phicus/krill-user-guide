@@ -16,103 +16,108 @@ tags:
 ---
 # Cuadro de mandos
 
-Cuando se loguea el usuario por primera vez en la interfaz web se muestra una ventana como la siguiente:
+Cuando el usuario entra en la interfaz web se muestra el cuadro de mandos del módulo activo (por defecto, **Monitoring**):
 
-![Dashboard](/img/krill2/main/0200.png)
+![Dashboard](/img/krill2/main/vue3/dashboard.png)
 
-Aquí también podremos encontrar una serie de elementos que nos acompañarán en el resto de páginas de Krill2
+Aquí también encontramos los elementos que nos acompañarán en el resto de páginas de Krill2:
 
-- [Barra de Herramientas y búsqueda local](#barra-de-herramientas-y-busqueda-local)
+- [Barra de herramientas y búsqueda local](#barra-de-herramientas-y-busqueda-local)
 - [Menú de usuario](#menu-de-usuario)
-- [Menú Lateral y Meta buscador](#menu-lateral-y-meta-buscador)
+- [Menú lateral y Meta buscador](#menu-lateral-y-meta-buscador)
 
-La página de inicio de KrillUI se puede personalizar con varios Widgets, que le permitirán visualizar el estado general de la red, las incidencias más críticas de hosts y servicios, el estado de salud del sistema de monitorización, etc.
+La página de inicio de KrillUI se puede personalizar con varios widgets, que permiten ver el estado general de la red, las incidencias más críticas de hosts y servicios, el estado de salud del sistema de monitorización, etc.
 
-Podemos tener tantos dashboards como queramos, permitiendo añadir a cada uno diversos widgets para poder tenerlos organizados.
+En la cabecera del cuadro de mandos se ve el estado de la versión de monitorización, cuándo se actualizó por última vez la información, el selector de **impacto de negocio mínimo** (filtra los problemas por su impacto) y el botón **Refresh** para recargar los datos.
 
-Para poder crear nuevos dashboards, pulsaremos sobre el icono de los 3 puntos que aparece en la esquina superior derecha, y pulsando sobre `editar dashboard` se nos habilitará la opción de poder ***Crear un dashboard***, ***Renombrar el dashboard***, o ***Eliminar el dashboard***.
+## Personalizar el dashboard
+
+Pulsa el icono de los 3 puntos de la cabecera para abrir el menú:
+
+![Menú de los tres puntos](/img/krill2/main/vue3/menu-tres-puntos.png)
+
+- **Customize dashboard**: activa el modo edición.
+- **Reset to default**: devuelve el dashboard a su configuración por defecto.
+
+En el modo edición cada widget se rodea de un borde discontinuo:
+
+![Modo edición](/img/krill2/main/vue3/modo-edicion.png)
+
+- Arrastra el widget desde el icono de la esquina superior derecha, o usa las flechas arriba y abajo, para moverlo.
+- El icono de las flechas horizontales cambia su ancho.
+- El botón rojo **−** de la esquina superior izquierda lo elimina.
+- **Reset to default** restaura la configuración por defecto y **Done** guarda los cambios y sale del modo edición.
 
 ## Widgets
 
-El primer widget que se carga al inicio es el de bienvenida, que ofrece al usuario una pequeña guía de uso de KrillUI.
+Los widgets que se muestran por defecto son:
+
+- **Network Summary** (Resumen de la red): gráficas coloreadas con el estado de la red, separando hosts y servicios y sus estados.
+- **Host Problems**: problemas de hosts con mayor afectación, ordenados por criticidad.
+- **Service Problems**: problemas de servicios con mayor afectación, ordenados por criticidad.
+- **History Problems (Last 24h)**: problemas registrados por Krill en las últimas 24 horas.
+- **Last Notifications**: las últimas notificaciones recibidas.
+
+Cada lista tiene un enlace **View all** que abre la vista completa.
+
+## Barra de herramientas y búsqueda local
+
+![Barra de herramientas](/img/krill2/main/vue3/barra-herramientas.png)
+
+La barra superior contiene, de izquierda a derecha: el botón que muestra u oculta el menú lateral, el módulo activo, el buscador local, los accesos a las búsquedas guardadas, el desplegable **Views** y el menú de usuario.
+
+El buscador permite realizar búsquedas en la vista local, si ésta lo permite, o en la vista principal del módulo activo. Por ejemplo, si estamos en la ficha de un CPE y realizamos una búsqueda, nos mostrará el listado de equipos y servicios que coincidan con los criterios.
+
+Al hacer clic en el buscador se sugieren filtros (`alarm:`, `problem:`, `critical:`, `down:`...) que se pueden combinar con texto libre:
+
+![Sugerencias del buscador](/img/krill2/main/vue3/buscador-sugerencias.png)
 
 ::: tip
-Posteriormente se incorporarán nuevos Widgets que permitirán dotar de mayor funcionalidad a esta pantalla.
+Con la estrella que hay junto al buscador se guarda la búsqueda actual como favorita. El icono de marcador abre un menú con los **marcadores guardados** y las **búsquedas recientes** de esa vista, para acceder a ellos más rápido.
+
+![Marcadores y búsquedas recientes](/img/krill2/main/vue3/busquedas-guardadas.png)
 :::
 
-Para añadir un widget, una vez que estamos en modo edición del dashboard, lo podemos hacer desde el botón inferior derecho de la pantalla, pulsado sobre el que nos interese. El widget se agregará al primer espacio libre que detecte en la pantalla.
+### Vistas
 
-Para mover o cambiar el tamaño de un widget debemos primero hacer clic en el icono del candado que aparece en su encabezado(). Después de esto, se habilitará un botón junto a su título.(), que nos permitirá moverlo, y otro en la esquina inferior derecha para poder redimensionarlo().
+El desplegable **Views** da acceso directo a las vistas del módulo: **All resources**, **WorldMap**, **Matrix** y **Smart Tree**.
 
-Para eliminar un widget, una vez desbloqueado, debemos hacer clic en el botón de la papelera que aparecerá en el lado derecho del encabezado.
-
-Tras terminar el "tutorial" y añadir widgets encontramos el dashboard con los widgest elegidos o los que hay por defecto.
-
-![Widgets](/img/krill2/main/0202.png)
-
-Algunos widgets son:
-
-- **Resumen de la red**: Gráfica sectorial y coloreada que brinda información actualizada del estado la red en cuánto a Host y Servicios diferenciando sus estados.
-- **Problemas de hosts**: Lista de problemas con mayor afectación de la red ordenados por criticidad referentes a los Hosts.
-- **Problemas de servicios**: Lista de problemas con mayor afectación de la red ordenados por criticidad referentes a los Servicios.
-- **Historial de problemas**: Lista de problemas en las últimas 24 horas registrados por Krill.
-
-## Barra de Herramientas y búsqueda local
-
-![AppBar](/img/krill2/main/0205.png)
-
-Coloreado en verde, aloja al buscador local que funciona para cada módulo. También en la parte derecha tiene un desplegable con las vistas y nos da acceso al menú de usuario.
-
-El buscador, permite realizar búsquedas en la vista local, si ésta lo permite, o en la vista principal del módulo activo de Krill. Por ejemplo, si estamos en la ficha de un CPE, y realizamos una búsqueda, ésta nos mostrará el listado de equipos y servicios que coincidan con los criterios de búsqueda.
-
-::: tip
-En el buscador también tenemos acceso a las búsquedas guardadas como favoritas, a las que podemos ir añadiendo las que nosotros queramos, pulsando sobre el botón de marcador de página que aparece a la derecha de la búsqueda.
-
-A su vez, nos mostrará las últimas 10 búsquedas realizadas para poder acceder a ellas de una manera más rápida.
-:::
+![Vistas](/img/krill2/main/vue3/vistas.png)
 
 ## Menú de usuario
 
-Muestra en primer lugar con qué usuario estamos logueados, justo debajo muestra las aplicaciones/módulos de Krill. Dependiendo de los permisos que tenga el usuario logueado verá un módulo u otro, o todos.
+Pulsa el avatar de la esquina superior derecha. Muestra en primer lugar con qué usuario estamos logueados y, justo debajo, las aplicaciones/módulos de Krill. Dependiendo de los permisos del usuario se verá un módulo u otro, o todos.
 
-<p align="center"><img src="/img/krill2/main/0206.png" width="200"></p>
+![Menú de usuario](/img/krill2/main/vue3/menu-usuario.png)
 
-En este menú podremos cambiar entre un módulo u otro. Siendo los módulos disponibles a día de hoy los siguientes:
+Los módulos disponibles a día de hoy son:
 
 - **Monitoring**: [Monitorización de equipos y servicios de la red](/es/krill2/monitoring/)
-- **Customers/ISP**: [Gestión de clientes y CPEs](/es/krill2/isp-customer/)
-- **PBX**: [Gestión de PBX](/es/krill2/pbx/)
-- **Radius/Oratio**: [Control de sesiones PPPoE y Pool de IPs](/es/krill2/radius/)
-- **Installer tools**: [Herramientas del instalador](/es/krill2/installer-tools/)
 - **Rubik**: [Herramienta de gestión de redes mutualizadas con terceros](/es/krill2/rubik/)
+- **Customer**: [Gestión de clientes y CPEs](/es/krill2/isp-customer/)
+- **PBX**: [Gestión de PBX](/es/krill2/pbx/)
+- **Radius**: [Control de sesiones PPPoE y Pool de IPs](/es/krill2/radius/)
+- **Installer Tools**: [Herramientas del instalador](/es/krill2/installer-tools/)
+- **Reporting**: informes
 - **Logger**: [Reporte de logs de la API y del panel de administración](/es/krill2/logger/)
-- **Gestion NAP/CTO**: [Herramienta de inventario red pasiva](/es/krill2/admin/)
+- **Admin**: [Administración e inventario de red pasiva (NAP/CTO)](/es/krill2/admin/)
 
+Desde este menú también podemos cambiar el idioma (**English** / **Español**), consultar la información de la versión (**About Krill UI**) y cerrar la sesión (**Close session**).
 
-Desde este menú también podemos cambiar el idioma de Krill.
-
-Permite elegir el tiempo de auto-refresco de la web, mutear los sonidos de alerta de Krill o activar/desactiar el modo triage. 
-
-Y por último puedes desloguear de tu sesión.
-
-## Menú Lateral y Meta buscador
+## Menú lateral y Meta buscador
 
 El menú del panel lateral incluye una serie de accesos directos a vistas o fichas de interés.
 
-En primer lugar, en la parte más alta está el Metabuscador.
+En la parte más alta está el Metabuscador (**Search in Krill...**).
 
-<p align="center"><img src="/img/krill2/main/0203.png" width="200"></p>
+![Metabuscador](/img/krill2/main/vue3/metabuscador.png)
 
-El meta buscador es capaz de relacionar servicios y hosts en la misma búsqueda, haciendo posible encontrar un CPE buscando cualquier cosa relacionada con él ya sea un dato administrativo o técnico.
+El meta buscador es capaz de relacionar servicios y hosts en la misma búsqueda, haciendo posible encontrar un CPE buscando cualquier cosa relacionada con él, ya sea un dato administrativo o técnico.
 
-::: tip
-Más adelante se irán incorporando nuevas secciones dónde realizar búsquedas que nos permitirán encontrar resultados en cualquiera de los módulos que tengamos acceso.
-:::
+A continuación están las entradas que cambian según el módulo que usemos.
 
-A continuación los menús que cambian según el módulo que hagamos uso.
+![Menú lateral](/img/krill2/main/vue3/menu-lateral.png)
 
-<p align="center"><img src="/img/krill2/main/0204.png" width="200"></p>
+En el módulo de monitorización, por ejemplo, da acceso rápido a **Home**, a los recursos (**All resources**, con sus **Alarms** y **Problems**), a los grupos de hosts, a **Sonar**, a las ONUs sin provisionar, al estado de los PONs, al mapa (**WorldMap**), a **Matrix**, **Smart Tree**, la tabla CWMP, el histórico y los eventos de host.
 
-En el caso del módulo de monitorización, por ejemplo, da un acceso rápido a las alarmas y a los problemas de red, así como los diferentes grupos de hosts.
-
-También se puede acceder a las Vistas tácticas (Tactical Views) que nos permiten visualizar y organizar la información de diferentes elementos de la red: Matrix, Trivial, ONUs pendientes de provisión, sesiones Radius, etc.
+El botón de la esquina superior izquierda de la barra muestra u oculta este menú.

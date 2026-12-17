@@ -10,9 +10,7 @@ tags:
 - oauth
 ---
 
-# Krill2
-
-## Acceso
+# Acceso
 
 La vista inicial de Krill que sirve como página de acceso.
 
@@ -21,16 +19,17 @@ La interfaz web de ***Krill2*** (KrillUI) hace uso del protocolo HTTPS y se acce
 
 Donde **XXX** representa las 3 siglas del operador asignadas por el equipo de Phicus.
 
-Para cada cliente será necesario un usuario y contraseña.
+![Acceso a Krill](/img/krill2/main/vue3/login.png)
+
+Para entrar hay que rellenar:
 
 - ***Username***: el nombre de usuario.
-- ***Password***: la contraseña de usuario.
+- ***Password***: la contraseña de usuario. El icono del ojo, a la derecha del campo, permite ver u ocultar lo que se escribe.
 
-<p align="center"><img src="/img/krill2/main/0001.png" width="400"></p>
+Después se pulsa **Login**. Si el usuario o la contraseña no son correctos, Krill muestra un aviso de error en la esquina superior derecha y se puede volver a intentar.
 
-Abajo a la derecha podemos observar la versión de Krill que estamos usando en el momento.
+Bajo el formulario aparece la versión de Krill UI que se está usando.
 
-::: tip
-En próximas versiones se podrá usar google como método de logueo.
-:::
+## Acceso con Google o Microsoft
 
+Si el operador tiene configurado un proveedor externo, el formulario muestra un botón **Login with Google** o **Login with Microsoft**, que lleva a la pantalla de acceso del proveedor.
